@@ -1251,7 +1251,7 @@
     searching = false;
     const searchBtn = document.querySelector('#searchForm button[type="submit"]');
     if (searchBtn) searchBtn.disabled = false;
-    places = (region.places || []).map(p => ({ ...p, photo: `photos/${p.photoId}.jpg` }));
+    places = (region.places || []).map(p => ({ ...p, photo: p.photoId ? `photos/${p.photoId}.jpg` : null }));
 
     currentLoc = city.focus ? { ...city.focus, isCity: true } : null;
     if (currentLoc) {
