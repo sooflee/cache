@@ -6,14 +6,7 @@
     <description>Benson Wang&#39;s blog and reading room: essays and interactive, data-driven articles.</description>
     <language>en</language>
     <atom:link href="https://cache.bwang.io/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 01 Jun 2026 02:48:23 +0000</lastBuildDate>
-    <item>
-      <title>Token Playbook</title>
-      <link>https://cache.bwang.io/cache/token-playbook/index.html</link>
-      <guid isPermaLink="true">https://cache.bwang.io/cache/token-playbook/index.html</guid>
-      <pubDate>Mon, 01 Jun 2026 02:48:23 +0000</pubDate>
-      <description>A simple tokenmaxxing playbook. Briefly talk about how to increase token throughput (queues, fan-out, more context, loops) to generate hi...</description>
-    </item>
+    <lastBuildDate>Wed, 11 Mar 2026 21:26:07 +0000</lastBuildDate>
     <item>
       <title>Some Projects</title>
       <link>https://cache.bwang.io/cache/some-projects/index.html</link>
@@ -92,16 +85,34 @@
       <description>This is just me trying out Nomad and Waypoint. This post was originally wrote in 2020.  nomad  Nomad acts as an online server/system to m...</description>
     </item>
     <item>
+      <title>The $40 Jacket</title>
+      <link>https://cache.bwang.io/reading/wool-jacket-prices/index.html</link>
+      <guid isPermaLink="true">https://cache.bwang.io/reading/wool-jacket-prices/index.html</guid>
+      <description>A $175 Quince overshirt, a $695 Theory jacket and a $2,495 Eleventy jacket walk into a cost model. The wool in all three is worth about $40.</description>
+    </item>
+    <item>
+      <title>How Encryption Actually Works</title>
+      <link>https://cache.bwang.io/reading/encryption-methods/index.html</link>
+      <guid isPermaLink="true">https://cache.bwang.io/reading/encryption-methods/index.html</guid>
+      <description>Five encryption methods that carry almost every secure connection, each with a working model: AES-GCM, X25519, RSA-OAEP, Ed25519 and ML-KEM.</description>
+    </item>
+    <item>
+      <title>Jaipur: Camels, Luck &amp; Going First</title>
+      <link>https://cache.bwang.io/reading/jaipur-self-play/index.html</link>
+      <guid isPermaLink="true">https://cache.bwang.io/reading/jaipur-self-play/index.html</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Will the SpaceX IPO Beat the Market?</title>
       <link>https://cache.bwang.io/reading/ipos-spacex/index.html</link>
       <guid isPermaLink="true">https://cache.bwang.io/reading/ipos-spacex/index.html</guid>
-      <description>An on-the-record forecast for the SpaceX (SPCX) IPO, frozen before the first trade, scored through the first two lockups and revised again after a profitable Q3 — plus the evidence behind it: the factors that predict post-IPO returns and how US IPOs from 2023 through 2026 have performed relative to their offer prices.</description>
+      <description>An on-the-record forecast for the SpaceX (SPCX) IPO, frozen before the first trade, scored through the first two lockups and revised again after a profitable Q3 — plus the November Starship catch, the Tesla merger deadline, and the evidence behind it: the factors that predict post-IPO returns and how US IPOs from 2023 through 2026 have performed relative to their offer prices.</description>
     </item>
     <item>
       <title>The Iran War</title>
       <link>https://cache.bwang.io/reading/iran-war/index.html</link>
       <guid isPermaLink="true">https://cache.bwang.io/reading/iran-war/index.html</guid>
-      <description>Day 237 of the 2026 Iran war: the Strait of Hormuz is still closed to ordinary shipping, and Gulf oil exports are back above pre-war levels anyway. Iran has responded by attacking the workarounds. The causes, the costs, and six forecasts scored again.</description>
+      <description>Day 281 of the 2026 Iran war: the US has stopped trying to reopen the Strait of Hormuz and started trying to close Iran&#x27;s economy. The blockade has blocked over $33 billion of oil exports and pushed the rial through 3 million to the dollar. The causes, the costs, and six forecasts scored again.</description>
     </item>
     <item>
       <title>Who Will Win the 2026 World Cup?</title>

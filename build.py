@@ -291,7 +291,6 @@ def build_feed():
 
 # Reverse-chronological order (newest first), matching the original homepage feed.
 POSTS = [
-    "token-playbook",
     "some-projects",
     "practical-poker",
     "ecom-experiments",
@@ -310,7 +309,6 @@ POSTS = [
 # same words, just the casing + acronyms. Applied to the post page, homepage
 # list, tray, and <title> tag. Keyed by slug.
 TITLE_OVERRIDES = {
-    "token-playbook": "Token Playbook",
     "some-projects": "Some Projects",
     "practical-poker": "Practical Poker",
     "ecom-experiments": "Ecom Experiments",
@@ -344,6 +342,9 @@ READING_LINKS = [
 	("https://www.bwang.io/newsletter/", "Newsletter"),
 ]
 READING = [
+	("wool-jacket-prices", None, "The $40 Jacket"),
+	("encryption-methods", None, "How Encryption Actually Works"),
+	("jaipur-self-play", "jaipur", "Jaipur: Camels, Luck & Going First"),
 	("ipos-spacex", "elekid", "Will the SpaceX IPO Beat the Market?"),
 	("iran-war", None, "The Iran War"),
 	("smartphone-addiction", None, "Predicting Smartphone Addiction"),
@@ -418,6 +419,13 @@ STANDALONE = []
 # (target, label, local). Targets for local apps are repo-root-relative dirs.
 STANDALONE_APPS = [
 	("tacos/", "Taco Tuesday Atlas", True),
+	("https://preflop1326.pages.dev", "Preflop Trainer", False),
+	("https://homedle.pages.dev", "Homedle", False),
+	("https://pokerdraft.onrender.com", "Decision Poker", False),
+	("https://522b.pages.dev", "I Play Roulette to Pay Rent", False),
+	("https://532b.pages.dev", "The Billowkin", False),
+	("https://www.bwang.io/blackjack/", "Blackjack Trainer", False),
+	("https://502b.pages.dev", "Pokemon Thuglife", False),
 	("whismur/", "Tone Skill Builder", True),
 	("https://www.bwang.io/energy/", "Energy Trading Primer", False),
 	("https://chansey.bwang.io", "Medical RAG", False),
@@ -578,7 +586,10 @@ def tray_html(context, active_slug=None):
 		cls = "item active" if slug == active_slug else "item"
 		return f'<a class="{cls}" href="{href}">{html.escape(label)}</a>'
 
-	cache_items = "".join(item(cache_href(slug), title, slug) for slug, title in CACHE_ITEMS)
+	cache_items = "".join(
+		external_anchor(target, label, "item ext pinned", "external link")
+		for target, label in READING_LINKS
+	) + "".join(item(cache_href(slug), title, slug) for slug, title in CACHE_ITEMS)
 	reading_items = "".join(
 		external_anchor(target, label, "item ext pinned", "external link")
 		for target, label in READING_LINKS
@@ -1087,8 +1098,14 @@ def feed_page(head, foot, name, filename, title, inner, extra_head=""):
 def build_index():
 	head, foot = index_template()
 
-	# Cache posts (dated, reverse-chronological).
-	cache_rows = []
+	# Cache posts (dated, reverse-chronological), with the same pinned external
+	# links the reading feed opens with.
+	cache_rows = [
+		'<article class="norm h-entry">\n'
+		f'\t<h2 class="post-title">{external_anchor(target, label, "ext pinned", "external link")}</h2>\n'
+		'</article>'
+		for target, label in READING_LINKS
+	]
 	for slug in POSTS:
 		title, iso, disp = extract_meta(slug)
 		cache_rows.append(

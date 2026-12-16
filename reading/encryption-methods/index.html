@@ -1,0 +1,1354 @@
+<!doctype html>
+<html class="cache-narrow" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Encryption Actually Works &mdash; cache</title>
+<meta name="description" content="Five encryption methods that carry almost every secure connection, each with a working model: AES-GCM, X25519, RSA-OAEP, Ed25519 and ML-KEM.">
+<link rel="canonical" href="https://cache.bwang.io/reading/encryption-methods/index.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Encryption Actually Works">
+<meta property="og:description" content="Five encryption methods that carry almost every secure connection, each with a working model: AES-GCM, X25519, RSA-OAEP, Ed25519 and ML-KEM.">
+<meta property="og:url" content="https://cache.bwang.io/reading/encryption-methods/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%20fill%3D%27none%27%20stroke%3D%27%23357BB3%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%204%2028%2010%2016%2016%204%2010Z%27/%3E%3Cpath%20d%3D%27M4%2016%2016%2022%2028%2016%27/%3E%3Cpath%20d%3D%27M4%2022%2016%2028%2028%2022%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-regular.woff2') format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-600.woff2') format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:700;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-700.woff2') format('woff2')}
+
+:root{
+  --paper:#f7f4ed;
+  --card:#fffdf9;
+  --ink:#191710;
+  --body:#2c2820;
+  --muted:#6d675c;
+  --line:#e3dccf;
+  --line-soft:#efe9dd;
+  --blue:#2d5bd1;
+  --blue-soft:#e8eefc;
+  --rust:#b23a2a;
+  --rust-soft:#fbeae7;
+  --green:#1d7355;
+  --green-soft:#e6f4ee;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--body);background:var(--paper);
+  font-family:var(--serif);font-size:18px;line-height:1.68;
+  background-image:radial-gradient(rgba(70,58,35,.05) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 26px}
+.wrap.narrow{max-width:720px}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--blue);
+  transform:scaleX(0);transform-origin:0 50%;z-index:100;transition:transform .08s linear}
+
+/* ---------- masthead ---------- */
+.masthead{padding:84px 0 0}
+.kicker{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--blue)}
+h1{font-family:'Josefin Sans',var(--sans);font-weight:700;font-size:clamp(40px,7.4vw,70px);
+  line-height:1.02;letter-spacing:-.015em;color:var(--ink);margin:20px 0 0;max-width:15ch}
+.lead{font-size:21px;line-height:1.55;color:#443e33;max-width:40em;margin:22px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  font:500 12.5px/1.4 var(--sans);color:var(--muted);margin-top:26px}
+.meta .dot{width:3px;height:3px;border-radius:50%;background:#b9b0a0}
+
+/* ---------- sticky nav ---------- */
+.tocbar{position:sticky;top:0;z-index:40;margin-top:38px;
+  background:rgba(247,244,237,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.tocbar .wrap{display:flex;gap:14px;overflow-x:auto;padding-top:12px;padding-bottom:12px;
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+.tocbar .wrap::-webkit-scrollbar{display:none}
+.tocbar a{flex:none;font:600 10.5px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;
+  color:#8b8477;text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent}
+.tocbar a:hover{color:var(--ink)}
+.tocbar a.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* ---------- prose ---------- */
+.section{padding-top:74px;scroll-margin-top:58px}
+.section:first-of-type{padding-top:58px}
+.secno{font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--blue);margin-bottom:14px}
+h2{font-family:'Josefin Sans',var(--sans);font-weight:700;font-size:clamp(27px,4vw,36px);
+  line-height:1.12;letter-spacing:-.01em;color:var(--ink);margin:0 0 16px;max-width:20ch}
+h3{font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:20px;line-height:1.25;
+  color:var(--ink);margin:32px 0 8px}
+.prose p{margin:0 0 16px;max-width:41em}
+.prose p.wide{max-width:none}
+.prose a{color:var(--blue);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+.prose strong{color:var(--ink);font-weight:600}
+.prose code,.readout code,.calc code{font-family:var(--mono);font-size:.82em;background:#efe9dc;
+  padding:1px 5px;border-radius:4px;color:#4c463a}
+sup{font-size:.62em;line-height:0}
+
+/* ---------- demo card ---------- */
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:22px;margin:26px 0 30px;
+  box-shadow:0 1px 0 rgba(60,45,20,.03),0 24px 48px -38px rgba(50,36,10,.5)}
+.demo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  border-bottom:1px dashed var(--line);padding-bottom:13px;margin-bottom:16px}
+.demo-label{font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.demo-title{font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:17px;line-height:1.3;
+  color:var(--ink);margin-top:6px}
+.demo-note{font:400 12.5px/1.5 var(--sans);color:var(--muted);margin:0}
+
+/* ---------- controls ---------- */
+.btn{font:600 13px/1 var(--sans);padding:10px 15px;border-radius:9px;border:1px solid var(--blue);white-space:nowrap;
+  background:var(--blue);color:#fff;cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
+.btn:hover{background:#2449ae;border-color:#2449ae}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue-soft)}
+.btn.small{font-size:12px;padding:8px 11px}
+.btn.danger{background:var(--rust);border-color:var(--rust)}
+.btn.danger:hover{background:#96301f;border-color:#96301f}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn:focus-visible,.tocbar a:focus-visible,.opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.field{display:block;margin:14px 0}
+.field>span{display:block;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px}
+.field .hint{text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;color:#928b7d}
+input[type=text],input[type=number]{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  color:var(--ink);font:500 15px/1.35 var(--mono);appearance:none}
+input[type=text]:focus,input[type=number]:focus{outline:none;border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(45,91,209,.12)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:4px 0 0;cursor:pointer}
+.switch{display:flex;gap:9px;align-items:flex-start;margin-top:16px;cursor:pointer;
+  font:500 14px/1.45 var(--sans);color:var(--body)}
+.switch input{margin-top:3px;accent-color:var(--rust);width:16px;height:16px;flex:none}
+
+/* ---------- byte rows ---------- */
+.keyline{font:500 11.5px/1.6 var(--mono);color:#8a8274;margin:10px 0 14px;word-break:break-all}
+.keyline code{color:#5a5347;background:#f2ecdf;padding:2px 5px;border-radius:4px}
+.xor{display:grid;gap:7px;margin:4px 0}
+.xor-row{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start}
+.rowlabel{font:600 10.5px/1.9 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8d8577;
+  padding-top:3px}
+.bytes{display:flex;flex-wrap:wrap;gap:3px;min-height:26px}
+.byte{font:500 10.5px/24px var(--mono);width:25px;height:24px;text-align:center;border-radius:5px;
+  background:#f1ece0;color:#5f5849;letter-spacing:.02em}
+.byte.k{background:var(--blue-soft);color:#2c4a94}
+.byte.c{background:#23211b;color:#e8e2d4}
+.byte.more{width:auto;padding:0 7px;background:transparent;color:#9b9384}
+.readout{font:400 14px/1.6 var(--sans);color:var(--muted);margin:14px 0 0}
+.readout strong,.readout b{color:var(--ink);font-weight:600}
+.readout code{font-family:var(--mono);font-size:12px;background:#f2ecdf;padding:2px 5px;border-radius:4px;color:#4c463a}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 var(--sans);
+  padding:6px 10px;border-radius:999px;background:#efe9dc;color:#6d675c}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+.pill.bad{background:var(--rust-soft);color:var(--rust)}
+
+/* ---------- figures ---------- */
+.figure{margin:28px 0}
+.figure svg{display:block;width:100%;height:auto}
+figcaption{font:400 13px/1.55 var(--sans);color:var(--muted);margin-top:9px;max-width:44em}
+.svg-label{font:600 12px var(--sans);fill:#7c7567}
+.svg-note{font:500 11px var(--mono);fill:#8d8577}
+.svg-q{font:700 26px var(--sans);fill:#a49a87}
+.svg-big{font:700 13px var(--sans);fill:#4c463a}
+
+/* ---------- DH ---------- */
+.dh-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.lane{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbf8f1;min-width:0}
+.lane.eve{background:#faf3f0;border-color:#ecd8d1}
+.lane h4{font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:15px;margin:0 0 10px;color:var(--ink)}
+.lane .val{font:500 12px/1.6 var(--mono);color:#4c463a}
+.lane .val b{color:var(--blue);font-weight:600}
+.calc{font:500 12.5px/1.7 var(--mono);color:#4c463a;margin-top:10px}
+.calc b{color:var(--blue)}
+.shared{margin-top:14px;padding:11px 14px;border-radius:10px;background:var(--green-soft);
+  color:#155c43;font:600 13.5px/1.4 var(--sans);text-align:center}
+.shared b{font-family:var(--mono);font-size:15px}
+.rangeval{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rangeval output{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:0}
+
+/* ---------- RSA ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.steps{margin-top:6px}
+.steps>div{font:500 13px/1.7 var(--mono);color:#4c463a;margin:7px 0}
+.tag{display:inline-block;font:600 9.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue);background:var(--blue-soft);padding:3px 6px;border-radius:4px;margin-right:7px}
+.steps output{color:var(--blue);font-weight:600}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:18px 0}
+.oaep{display:flex;gap:5px;margin:6px 0;flex-wrap:wrap}
+.oaep span{font:500 10.5px/1 var(--mono);padding:10px 9px;border-radius:6px;border:1px solid var(--line);
+  color:#5a5347;background:#fff;white-space:nowrap}
+.oaep .s1{background:#f0e6d8}
+.oaep .s2{background:var(--blue-soft);border-color:#cdd9f6}
+.oaep .s3{background:#f3eee3}
+.oaep .s4{background:var(--green-soft);border-color:#c7e3d6}
+.oaep-key{font:600 9.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8d8577;margin:12px 0 5px}
+
+/* ---------- signature ---------- */
+.sigline{font:500 12px/1.6 var(--mono);color:#5a5347;margin:12px 0;word-break:break-all}
+.sigline code{background:#f2ecdf;padding:3px 6px;border-radius:4px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+/* ---------- KEM ---------- */
+.kem-bit{display:flex;gap:8px;margin-bottom:6px}
+.kem-bit .btn.active{background:var(--blue);color:#fff}
+.kem-bit .btn{background:transparent;color:var(--blue)}
+.kem-bit .btn.active{background:var(--blue);color:#fff}
+.gauge-labels{position:relative;height:18px;font:500 10.5px var(--mono);color:#8d8577;margin-top:2px}
+.gauge-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.gauge-labels span:nth-child(1){left:5.55%}
+.gauge-labels span:nth-child(2){left:27.78%}
+.gauge-labels span:nth-child(3){left:50%}
+.gauge-labels span:nth-child(4){left:72.22%}
+.gauge-labels span:nth-child(5){left:94.45%}
+
+/* ---------- TLS ---------- */
+.stepper{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.stepdot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  font:600 12px var(--sans);color:#8d8577;cursor:pointer;transition:.15s;padding:0}
+.stepdot:hover{border-color:#b9b0a0;color:var(--ink)}
+.stepdot.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.detail{background:#fbf8f1;border:1px solid var(--line);border-radius:12px;padding:18px;min-height:190px}
+.detail .who{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+  margin-bottom:9px}
+.detail h3{margin:0 0 7px;font-size:19px}
+.detail p{font:400 14px/1.6 var(--sans);color:#4c463a;margin:0 0 11px;max-width:38em}
+.chip{display:inline-block;font:500 11px/1 var(--mono);background:#fff;border:1px solid var(--line);
+  border-radius:6px;padding:6px 8px;margin:2px 4px 0 0;color:#5a5347}
+.stepnav{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+
+/* ---------- quiz ---------- */
+.quiz-item{border-top:1px solid var(--line);padding:18px 0}
+.quiz-item:first-child{border-top:0}
+.qtext{font:600 15.5px/1.45 var(--sans);color:var(--ink);margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 13px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;font:500 13.5px/1.4 var(--sans);color:#3a352b;cursor:pointer;transition:.15s}
+.opt:hover{border-color:#bfb6a5;background:#fdfbf6}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--rust);background:var(--rust-soft)}
+.why{font:400 13.5px/1.6 var(--sans);color:#5a5347;margin:10px 0 0;padding-left:12px;
+  border-left:2px solid var(--line)}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;margin:22px 0}
+table{width:100%;border-collapse:collapse;font:400 13.5px/1.5 var(--sans);min-width:560px}
+th{text-align:left;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--ink);
+  padding:9px 12px 9px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;color:#4c463a;vertical-align:top}
+td code{font-family:var(--mono);font-size:12px;background:#f2ecdf;padding:1px 5px;border-radius:4px}
+
+/* ---------- misc ---------- */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:20px 0}
+.flow .node{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;
+  font:600 11.5px/1.3 var(--sans);text-align:center;color:#3a352b}
+.flow .node.kex{background:var(--blue-soft);border-color:#ccd8f5;color:#24407e}
+.flow .node.kdf{background:#f0e6d8;color:#6b5a3c}
+.flow .node.aead{background:var(--green-soft);border-color:#c7e3d6;color:#155c43}
+.flow .arrow{color:#a49a87;font:600 14px var(--sans)}
+.note{border-left:2px solid var(--blue);padding:2px 0 2px 16px;margin:22px 0;color:#4c463a;
+  font-style:italic;max-width:40em}
+.sitefoot{margin:86px 0 64px;padding-top:22px;border-top:1px solid var(--line);
+  font:400 12.5px/1.7 var(--sans);color:var(--muted);max-width:44em}
+.sitefoot code{font-family:var(--mono);font-size:11.5px}
+
+@media (max-width:1050px){.tocbar{position:static}}
+@media (max-width:680px){
+  body{font-size:17px}
+  .flow{flex-direction:column;align-items:stretch}
+  .flow .node{width:100%}
+  .flow .arrow{transform:rotate(90deg);align-self:center;line-height:1}
+  .wrap{padding:0 18px}
+  .masthead{padding-top:60px}
+  .lead{font-size:19px}
+  .demo{padding:16px;border-radius:14px}
+  .dh-grid{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .xor-row{grid-template-columns:1fr;gap:4px}
+  .rowlabel{padding-top:0}
+  .byte{width:23px;height:22px;line-height:22px;font-size:10px}
+  .section{padding-top:58px}
+}
+</style>
+</head>
+<body>
+<style>@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-regular.woff2') format('woff2');}@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-600.woff2') format('woff2');}@keyframes cacheFadeIn{from{opacity:0;}to{opacity:1;}}body{animation:cacheFadeIn .4s ease both;}</style><style>
+@view-transition{navigation:auto;}
+.nav-float{position:fixed;top:22px;left:22px;z-index:2147483647;pointer-events:none;
+	font:400 14px/1.45 'Josefin Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+.nav-min-cb{position:absolute;width:0;height:0;opacity:0;pointer-events:none;}
+.nav-card{width:230px;max-height:calc(100vh - 44px);overflow-y:auto;
+	background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+	backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(140,140,140,.16);
+	border-radius:13px;padding:14px 0 16px;pointer-events:auto;transform-origin:top left;
+	transition:opacity .24s ease,transform .24s ease;}
+.nav-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px;}
+.nav-home{display:inline-flex;align-items:center;color:#9a9a9a;text-decoration:none;
+	padding:2px;transition:color .15s;}
+.nav-home:hover{color:#333;}
+.nav-mini{cursor:pointer;color:#c4c4c4;font-size:21px;line-height:.5;padding:0 3px 6px;
+	user-select:none;transition:color .15s;}
+.nav-mini:hover{color:#333;}
+.nav-restore{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:8px;
+	cursor:pointer;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+	backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(140,140,140,.2);
+	color:#555;border-radius:11px;padding:8px 14px;font-size:13px;user-select:none;
+	opacity:0;pointer-events:none;transition:opacity .2s ease;}
+.nav-restore::before{content:"";width:15px;height:11px;flex:none;color:#888;
+	background:linear-gradient(currentColor,currentColor) left top/100% 1.5px no-repeat,
+		linear-gradient(currentColor,currentColor) left center/100% 1.5px no-repeat,
+		linear-gradient(currentColor,currentColor) left bottom/100% 1.5px no-repeat;}
+.nav-restore:hover{color:#111;}
+.nav-min-cb:checked ~ .nav-card{opacity:0;transform:scale(.96) translateY(-6px);pointer-events:none;}
+.nav-min-cb:checked ~ .nav-restore{opacity:1;pointer-events:auto;}
+.nav-card a.item{display:block;padding:7px 20px;color:#333;text-decoration:none;
+	white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-card a.item:hover{background:#f6f6f6;color:#111;}
+.nav-card a.item.active{color:#357BB3;font-weight:600;box-shadow:inset 2px 0 0 #357BB3;}
+.nav-card a.item.pinned{color:#C2662D;font-weight:600;}
+.nav-card a.item.pinned:hover{background:#fbf3ec;color:#A2521F;}
+.nav-card .item.pending{display:block;padding:7px 20px;color:#b4b4b4;cursor:default;
+	white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-radio{position:absolute;opacity:0;pointer-events:none;}
+.nav-toggle{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:0 20px 12px;}
+.nav-toggle label{font-size:13px;font-weight:600;color:#c4c4c4;cursor:pointer;
+	padding:0 0 5px;border-bottom:2px solid transparent;user-select:none;}
+.nav-card #nav-cache:checked ~ .nav-toggle label[for=nav-cache],
+.nav-card #nav-reading:checked ~ .nav-toggle label[for=nav-reading],
+.nav-card #nav-standalone:checked ~ .nav-toggle label[for=nav-standalone],
+.nav-card #nav-private:checked ~ .nav-toggle label[for=nav-private]{
+	color:#111;border-bottom-color:#357BB3;}
+.nav-feed{display:none;}
+.nav-card #nav-cache:checked ~ .nf-cache{display:block;}
+.nav-card #nav-reading:checked ~ .nf-reading{display:block;}
+.nav-card #nav-standalone:checked ~ .nf-standalone{display:block;}
+.nav-card #nav-private:checked ~ .nf-private{display:block;}
+/* The private feed lists nothing until the browser has decrypted it, so the
+   tray entry is a padlocked link to the locked index rather than titles. */
+.nav-card a.item.locked{color:#8a8a8a;font-style:italic;}
+.nav-card a.item.locked::before{content:"\1F512\FE0E";font-style:normal;margin-right:6px;opacity:.55;}
+/* The panel is a left rail beside the centered column. Until the viewport is
+   wide enough for it to clear that column (same breakpoint as the article
+   outline), start it minimized: the pill shows by default and tapping it
+   expands the list. Otherwise the card slides out over the post text. */
+@media (max-width:1330px){
+	.nav-card{opacity:0;transform:scale(.96) translateY(-6px);pointer-events:none;}
+	.nav-restore{opacity:1;pointer-events:auto;}
+	.nav-min-cb:checked ~ .nav-card{opacity:1;transform:none;pointer-events:auto;}
+	.nav-min-cb:checked ~ .nav-restore{opacity:0;pointer-events:none;}
+}
+@media (max-width:700px){
+	.nav-card{width:min(230px,calc(100vw - 36px));}
+	/* Phones have no side gutter for the pill to live in, so the fixed
+	   "posts" control landed on top of the first line of every headline.
+	   Tuck it into the corner and reserve the strip it occupies. The
+	   :has() guard keeps the reserved space off pages with no tray (the
+	   homepage, standalone apps); doubling it out-specifies the theme's
+	   own !important body padding. */
+	.nav-float{top:12px;left:12px;}
+	html body:has(.nav-float):has(.nav-float){padding-top:56px!important;}
+	/* Plotly's zoom/pan/export bar is absolutely positioned past the right
+	   edge of a phone-width plot and was the one thing on the whole site
+	   forcing a horizontal scroll. It is a mouse affordance anyway. */
+	.js-plotly-plot .modebar{display:none!important;}
+	/* Grid and flex items default to min-width:auto, so a tile wider than its
+	   track refuses to shrink and pushes the page sideways instead. Let the
+	   tile rows shrink, and drop the supplier grid to one column. */
+	.stats,.suppliers-grid,.headrow,.flow{min-width:0;}
+	.stats>*,.suppliers-grid>*,.headrow>*,.flow>*{min-width:0;}
+	.suppliers-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion: reduce){
+	.nav-card,.nav-restore{transition:none;}
+}
+</style><div class="nav-float"><input type="checkbox" id="nav-min" class="nav-min-cb" aria-label="Minimize post list"><label class="nav-restore" for="nav-min" title="Show posts">posts</label><div class="nav-card"><div class="nav-head"><a class="nav-home" href="../../index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></a><label class="nav-mini" for="nav-min" title="Minimize" aria-label="Minimize">–</label></div><input type="radio" name="nav-feed" id="nav-cache" class="nav-radio"><input type="radio" name="nav-feed" id="nav-reading" class="nav-radio" checked><input type="radio" name="nav-feed" id="nav-standalone" class="nav-radio"><input type="radio" name="nav-feed" id="nav-private" class="nav-radio"><div class="nav-toggle"><label for="nav-cache">cache</label><label for="nav-reading">reading</label><label for="nav-standalone">standalone</label><label for="nav-private">private</label></div><div class="nav-feed nf-cache"><a class="item ext pinned" href="https://www.bwang.io/newsletter/" target="_blank" rel="noopener" title="Newsletter — external link, opens in a new tab" aria-label="Newsletter, opens in a new tab">Newsletter <span aria-hidden="true">↗</span></a><a class="item" href="../../cache/some-projects/index.html">Some Projects</a><a class="item" href="../../cache/practical-poker/index.html">Practical Poker</a><a class="item" href="../../cache/ecom-experiments/index.html">Ecom Experiments</a><a class="item" href="../../cache/why-crypto/index.html">Why Crypto</a><a class="item" href="../../cache/growing-peppers/index.html">Growing Peppers</a><a class="item" href="../../cache/book-reviews/index.html">Book Reviews</a><a class="item" href="../../cache/wasted-time/index.html">Dumb Poker</a><a class="item" href="../../cache/trading-automation/index.html">Trading Automation</a><a class="item" href="../../cache/api-in-rust/index.html">API in Rust</a><a class="item" href="../../cache/cicd-on-gcp/index.html">CI/CD on GCP + SQL</a><a class="item" href="../../cache/nomad-and-waypoint/index.html">Nomad &amp; Waypoint</a></div><div class="nav-feed nf-reading"><a class="item ext pinned" href="https://www.bwang.io/newsletter/" target="_blank" rel="noopener" title="Newsletter — external link, opens in a new tab" aria-label="Newsletter, opens in a new tab">Newsletter <span aria-hidden="true">↗</span></a><a class="item" href="../../reading/wool-jacket-prices/index.html">The $40 Jacket</a><a class="item active" href="../../reading/encryption-methods/index.html">How Encryption Actually Works</a><a class="item" href="../../reading/jaipur-self-play/index.html">Jaipur: Camels, Luck &amp; Going First</a><a class="item" href="../../reading/ipos-spacex/index.html">Will the SpaceX IPO Beat the Market?</a><a class="item" href="../../reading/iran-war/index.html">The Iran War</a><a class="item" href="../../reading/world-cup-2026/index.html">Who Will Win the 2026 World Cup?</a><a class="item" href="../../reading/spacs/index.html">Understanding SPACs</a><a class="item" href="../../reading/watches/index.html">Watches, Wine &amp; Real Estate</a><a class="item" href="../../reading/ncaa/index.html">Predicting March Madness 2026</a><span class="item pending">Predicting Smartphone Addiction</span><span class="item pending">Improving Kaggriculture Bot</span><span class="item pending">Open vs Closed Models</span><span class="item pending">Penetration Testing with Claude Code</span><span class="item pending">High Roller Ledger</span><span class="item pending">Anatomy of an iPhone</span></div><div class="nav-feed nf-standalone"><a class="item" href="../../tacos/">Taco Tuesday Atlas</a><a class="item ext" href="https://preflop1326.pages.dev" target="_blank" rel="noopener" title="Preflop Trainer — live external app, opens in a new tab" aria-label="Preflop Trainer, opens in a new tab">Preflop Trainer <span aria-hidden="true">↗</span></a><a class="item ext" href="https://homedle.pages.dev" target="_blank" rel="noopener" title="Homedle — live external app, opens in a new tab" aria-label="Homedle, opens in a new tab">Homedle <span aria-hidden="true">↗</span></a><a class="item ext" href="https://pokerdraft.onrender.com" target="_blank" rel="noopener" title="Decision Poker — live external app, opens in a new tab" aria-label="Decision Poker, opens in a new tab">Decision Poker <span aria-hidden="true">↗</span></a><a class="item ext" href="https://522b.pages.dev" target="_blank" rel="noopener" title="I Play Roulette to Pay Rent — live external app, opens in a new tab" aria-label="I Play Roulette to Pay Rent, opens in a new tab">I Play Roulette to Pay Rent <span aria-hidden="true">↗</span></a><a class="item ext" href="https://532b.pages.dev" target="_blank" rel="noopener" title="The Billowkin — live external app, opens in a new tab" aria-label="The Billowkin, opens in a new tab">The Billowkin <span aria-hidden="true">↗</span></a><a class="item ext" href="https://www.bwang.io/blackjack/" target="_blank" rel="noopener" title="Blackjack Trainer — live external app, opens in a new tab" aria-label="Blackjack Trainer, opens in a new tab">Blackjack Trainer <span aria-hidden="true">↗</span></a><a class="item ext" href="https://502b.pages.dev" target="_blank" rel="noopener" title="Pokemon Thuglife — live external app, opens in a new tab" aria-label="Pokemon Thuglife, opens in a new tab">Pokemon Thuglife <span aria-hidden="true">↗</span></a><a class="item" href="../../whismur/">Tone Skill Builder</a><a class="item ext" href="https://www.bwang.io/energy/" target="_blank" rel="noopener" title="Energy Trading Primer — live external app, opens in a new tab" aria-label="Energy Trading Primer, opens in a new tab">Energy Trading Primer <span aria-hidden="true">↗</span></a><a class="item ext" href="https://chansey.bwang.io" target="_blank" rel="noopener" title="Medical RAG — live external app, opens in a new tab" aria-label="Medical RAG, opens in a new tab">Medical RAG <span aria-hidden="true">↗</span></a><a class="item ext" href="https://arbitrage.bwang.io" target="_blank" rel="noopener" title="Arbitrage Finder — live external app, opens in a new tab" aria-label="Arbitrage Finder, opens in a new tab">Arbitrage Finder <span aria-hidden="true">↗</span></a><a class="item ext" href="https://stonks.bwang.io/" target="_blank" rel="noopener" title="Stock Picker — live external app, opens in a new tab" aria-label="Stock Picker, opens in a new tab">Stock Picker <span aria-hidden="true">↗</span></a></div><div class="nav-feed nf-private"><a class="item locked" href="../../private.html">unlock private posts</a></div></div></div>
+<div id="progress"></div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Interactive field guide</div>
+    <h1>How encryption actually works</h1>
+    <p class="lead">Five methods carry almost every secure connection you make. Each one below has a working model you can break on purpose: reuse a nonce, crack a toy key, bury a message in lattice noise.</p>
+    <div class="meta">
+      <span>Updated December 2026</span><span class="dot"></span>
+      <span>14 min read</span><span class="dot"></span>
+      <span>Toy-sized numbers are labelled</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tocbar" aria-label="Sections">
+  <div class="wrap">
+    <a href="#symmetric">01 Symmetric</a>
+    <a href="#exchange">02 Key exchange</a>
+    <a href="#asymmetric">03 RSA</a>
+    <a href="#signatures">04 Signatures</a>
+    <a href="#postquantum">05 ML-KEM</a>
+    <a href="#compose">06 Composition</a>
+    <a href="#fail">07 Failures</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="prose">
+      <p>An encrypted connection is a stack, not an algorithm. Before a single byte of your message moves, two parties have to agree on a key. By the time it moves, it has passed through a cipher, an authentication tag, and often a signature. The five methods below cover nearly every stack you will meet, and each has a model you can poke at.</p>
+      <p>Everything runs on small numbers so it fits in a tab. Where the numbers are toys, the caption says so. The shapes are the real ones.</p>
+    </div>
+    <div class="flow" aria-label="The shape of a secure connection">
+      <span class="node kex">key exchange<br><small>X25519 · ML-KEM</small></span>
+      <span class="arrow">→</span>
+      <span class="node kdf">derive keys<br><small>HKDF</small></span>
+      <span class="arrow">→</span>
+      <span class="node aead">encrypt + authenticate<br><small>AES-256-GCM</small></span>
+      <span class="arrow">→</span>
+      <span class="node">verify identity<br><small>Ed25519 · ML-DSA</small></span>
+    </div>
+  </section>
+
+  <section class="section" id="symmetric">
+    <div class="secno">01 — SYMMETRIC</div>
+    <h2>One key, both directions</h2>
+    <div class="prose">
+      <p>AES is a block cipher: it scrambles 128 bits at a time with a key of 128, 192, or 256 bits. In practice it runs in a mode that turns it into a stream. The cipher generates pseudorandom bytes from the key and a nonce, then XORs them with the message. Decryption runs the same XOR against the same stream.</p>
+      <p>The XOR is doing the hiding. If the stream is unpredictable, the ciphertext tells an attacker nothing. The catch is that the stream must never repeat under the same key. Reuse a nonce and the bytes come back, which makes the second demo a disaster rather than a feature.</p>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div>
+          <div class="demo-label">Interactive 01</div>
+          <div class="demo-title">The keystream does all the work</div>
+        </div>
+        <button class="btn ghost small" type="button" id="ks-regen">New key</button>
+      </div>
+
+      <label class="field" for="ks-msg">
+        <span>Message <span class="hint">— edit it</span></span>
+        <input type="text" id="ks-msg" value="meet me at the pier" maxlength="48" autocomplete="off" spellcheck="false">
+      </label>
+
+      <div class="keyline">key <code id="ks-key"></code> · nonce <code id="ks-nonce"></code></div>
+
+      <div class="xor">
+        <div class="xor-row"><span class="rowlabel">plaintext</span><div class="bytes" id="ks-pt"></div></div>
+        <div class="xor-row"><span class="rowlabel">⊕ keystream</span><div class="bytes" id="ks-ks"></div></div>
+        <div class="xor-row"><span class="rowlabel">= ciphertext</span><div class="bytes" id="ks-ct"></div></div>
+      </div>
+
+      <label class="switch" for="ks-reuse">
+        <input type="checkbox" id="ks-reuse">
+        <span>Reuse the same nonce for a second message</span>
+      </label>
+
+      <div id="ks-reuse-panel" hidden>
+        <label class="field" for="ks-msg2">
+          <span>Second message</span>
+          <input type="text" id="ks-msg2" value="the safe code is 4711" maxlength="48" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="xor">
+          <div class="xor-row"><span class="rowlabel">ciphertext 1</span><div class="bytes" id="ks-c1"></div></div>
+          <div class="xor-row"><span class="rowlabel">⊕ ciphertext 2</span><div class="bytes" id="ks-c2"></div></div>
+          <div class="xor-row"><span class="rowlabel">= p1 ⊕ p2</span><div class="bytes" id="ks-xor"></div></div>
+        </div>
+        <p class="readout">An attacker who knows the second message recovers the first: <strong id="ks-rec-text">—</strong></p>
+      </div>
+
+      <p class="demo-note" style="margin-top:16px">This model uses XOR with a toy keystream, not AES. That is why one changed letter changes exactly one byte here; real AES diffuses a change across the whole block.</p>
+    </div>
+
+    <div class="prose">
+      <p>AES-GCM also computes a tag over the ciphertext and any associated data, so a modified byte is rejected before decryption. Encrypt and authenticate in one call is the default you want. The failures that keep appearing in shipped products are nonce reuse and comparing tags with a non-constant-time equality check.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exchange">
+    <div class="secno">02 — KEY EXCHANGE</div>
+    <h2>Two strangers, one secret</h2>
+    <div class="prose">
+      <p>Diffie-Hellman solves the meeting problem. Alice and Bob each pick a secret, publish a value derived from it, and combine the other's public value with their own secret. Both land on the same number. Eve sees the public values, and without solving a hard problem she learns nothing.</p>
+      <p>The paint analogy is the clearest version. Start with a public colour. Each side adds a private colour, swaps the mix, then adds their private colour again. Both end up with the same final colour, and an observer who saw only the intermediate mixes cannot reproduce it.</p>
+    </div>
+
+    <figure class="figure">
+      <svg viewBox="0 0 720 250" role="img" aria-label="Paint-mixing analogy: Alice and Bob mix a public colour with private colours, swap, and end with the same colour while Eve sees only the intermediates.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#a49a87"/>
+          </marker>
+        </defs>
+        <text x="120" y="18" text-anchor="middle" class="svg-label">Alice</text>
+        <text x="360" y="18" text-anchor="middle" class="svg-label">Eve</text>
+        <text x="600" y="18" text-anchor="middle" class="svg-label">Bob</text>
+
+        <circle cx="120" cy="62" r="30" fill="#e08a4b"/>
+        <circle cx="600" cy="62" r="30" fill="#6d9e6b"/>
+        <circle cx="360" cy="62" r="30" fill="#efe8d9"/>
+        <text x="360" y="70" text-anchor="middle" class="svg-q">?</text>
+
+        <line x1="154" y1="62" x2="324" y2="62" stroke="#b9b0a2" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#arr)"/>
+        <line x1="396" y1="62" x2="566" y2="62" stroke="#b9b0a2" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#arr)"/>
+
+        <text x="120" y="112" text-anchor="middle" class="svg-note">public + a</text>
+        <text x="600" y="112" text-anchor="middle" class="svg-note">public + b</text>
+        <text x="360" y="112" text-anchor="middle" class="svg-note">sees only these</text>
+
+        <line x1="120" y1="130" x2="120" y2="164" stroke="#a49a87" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="600" y1="130" x2="600" y2="164" stroke="#a49a87" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="128" y="152" class="svg-note">+ a</text>
+        <text x="608" y="152" class="svg-note">+ b</text>
+
+        <circle cx="120" cy="198" r="30" fill="#8a5a3f"/>
+        <circle cx="600" cy="198" r="30" fill="#8a5a3f"/>
+        <text x="360" y="203" text-anchor="middle" class="svg-big">same colour, never sent</text>
+      </svg>
+      <figcaption>The public colour travels in the clear. Apply a private colour, swap, apply it again, and both sides converge. Recovering the private colour from the mix is the discrete logarithm problem.</figcaption>
+    </figure>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div>
+          <div class="demo-label">Interactive 02</div>
+          <div class="demo-title">Agree on a secret in public</div>
+        </div>
+      </div>
+
+      <div class="dh-grid">
+        <div class="lane">
+          <h4>Alice</h4>
+          <div class="rangeval"><span>secret a</span><output id="dh-a-val">6</output></div>
+          <input type="range" id="dh-a" min="1" max="22" value="6" aria-label="Alice's secret">
+          <div class="calc">A = 5<sup>a</sup> mod 23 = <b id="dh-A">8</b></div>
+        </div>
+        <div class="lane eve">
+          <h4>Eve</h4>
+          <div class="val">sees p = 23, g = 5<br>A = <b id="dh-eveA">8</b> · B = <b id="dh-eveB">19</b></div>
+          <button class="btn small danger" type="button" id="dh-crack" style="margin-top:10px">Crack it</button>
+          <div class="val" id="dh-crack-status" aria-live="polite" style="margin-top:8px"></div>
+        </div>
+        <div class="lane">
+          <h4>Bob</h4>
+          <div class="rangeval"><span>secret b</span><output id="dh-b-val">15</output></div>
+          <input type="range" id="dh-b" min="1" max="22" value="15" aria-label="Bob's secret">
+          <div class="calc">B = 5<sup>b</sup> mod 23 = <b id="dh-B">19</b></div>
+        </div>
+      </div>
+
+      <div class="shared">Both compute <b id="dh-S">2</b> — identical, and never sent</div>
+      <p class="demo-note" style="margin-top:12px">A toy 23-element group. Eve's brute force finishes instantly; the point is that it has to search at all.</p>
+    </div>
+
+    <div class="prose">
+      <p>The real version, X25519, uses 255-bit scalars, and the best known attack costs on the order of 2<sup>126</sup> operations — roughly the work of breaking a 128-bit symmetric key. Curve25519 was designed to make the arithmetic easy to implement without secret-dependent branches, which removes a whole class of timing bugs.</p>
+    </div>
+  </section>
+
+  <section class="section" id="asymmetric">
+    <div class="secno">03 — ASYMMETRIC</div>
+    <h2>Two keys, and a one-way door</h2>
+    <div class="prose">
+      <p>RSA replaces the shared secret with a keypair. Pick two primes, multiply them, publish the product. Encryption raises the message to a public exponent; decryption raises the ciphertext to a private exponent. Recovering the private exponent means factoring the product, which is easy to state and, at real key sizes, out of reach.</p>
+      <p>Raw RSA is a trap. It is deterministic, so identical messages produce identical ciphertexts, and it is multiplicatively malleable. The demo below forges a valid ciphertext without the private key. OAEP padding fixes both problems by mixing in a random seed and a hash before the exponentiation.</p>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div>
+          <div class="demo-label">Interactive 03</div>
+          <div class="demo-title">Encrypt, decrypt, then forge</div>
+        </div>
+      </div>
+
+      <div class="keyline">n = 3233 · e = 17 · d = 2753 <span style="color:#a49a87">(p = 61, q = 53)</span></div>
+
+      <div class="grid2">
+        <label class="field" for="rsa-m">
+          <span>Message <span class="hint">— a number under 3233</span></span>
+          <input type="number" id="rsa-m" value="65" min="2" max="3232" step="1">
+        </label>
+        <label class="field" for="rsa-m2">
+          <span>Second message <span class="hint">— for the forgery</span></span>
+          <input type="number" id="rsa-m2" value="66" min="2" max="3232" step="1">
+        </label>
+      </div>
+
+      <div class="steps">
+        <div><span class="tag">encrypt</span> c = m<sup>e</sup> mod n = <output id="rsa-c">2790</output></div>
+        <div><span class="tag">decrypt</span> m = c<sup>d</sup> mod n = <output id="rsa-dec">65</output></div>
+      </div>
+      <p class="readout" id="rsa-char"></p>
+
+      <hr class="sep">
+
+      <div class="btnrow">
+        <button class="btn small danger" type="button" id="rsa-mult">Attacker: multiply the two ciphertexts</button>
+      </div>
+      <p class="readout" id="rsa-forge">No private key needed — the product of two ciphertexts decrypts to the product of the messages.</p>
+    </div>
+
+    <div class="prose">
+      <p>OAEP turns the deterministic map into a randomised one. The message is padded with a hash, a random seed and a mask generated from that seed, so encrypting the same message twice produces unrelated ciphertexts. The receiver also checks the padding structure, which is why decryption has to fail in constant time with one generic error. A distinguishable failure is a padding oracle, and Bleichenbacher's attack turns one into full decryption.</p>
+    </div>
+
+    <figure class="figure">
+      <div class="oaep" aria-hidden="true">
+        <span class="s1">00</span>
+        <span class="s2">masked seed</span>
+        <span class="s2">masked DB</span>
+      </div>
+      <div class="oaep-key" aria-hidden="true">DB before masking</div>
+      <div class="oaep" aria-hidden="true">
+        <span class="s3">lHash</span>
+        <span class="s3">00 … 00</span>
+        <span class="s4">01</span>
+        <span class="s3">message</span>
+      </div>
+      <figcaption>The encoded message is <code>00 || maskedSeed || maskedDB</code>. Under the mask, that data block is <code>lHash || zeros || 01 || message</code>. A fresh seed changes every mask, so the same message encrypts differently each time; the <code>01</code> and <code>lHash</code> are what the decoder checks.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="signatures">
+    <div class="secno">04 — SIGNATURES</div>
+    <h2>Proving who sent it</h2>
+    <div class="prose">
+      <p>A signature runs the private key in the other direction. The signer hashes the message and signs the hash; the verifier hashes the message again and checks the signature against the public key. Change one character and the check fails. The hash is what keeps the signature small and the signing fast.</p>
+      <p>Ed25519 is the modern default: 32-byte keys, 64-byte signatures, fast verification, and a deterministic nonce. That last property matters. ECDSA needs a fresh random nonce per signature, and reusing one leaks the private key — the bug that broke the PlayStation 3.</p>
+    </div>
+
+    <div class="flow" aria-label="Signing and verifying">
+      <span class="node">message</span>
+      <span class="arrow">→</span>
+      <span class="node kdf">hash</span>
+      <span class="arrow">→</span>
+      <span class="node kex">sign · private key</span>
+      <span class="arrow">→</span>
+      <span class="node aead">verify · public key</span>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div>
+          <div class="demo-label">Interactive 04</div>
+          <div class="demo-title">Sign a message, then tamper with it</div>
+        </div>
+      </div>
+
+      <label class="field" for="sig-msg">
+        <span>Message</span>
+        <input type="text" id="sig-msg" value="transfer $10 to alice" autocomplete="off" spellcheck="false">
+      </label>
+
+      <div class="btnrow">
+        <button class="btn small" type="button" id="sig-sign">Sign</button>
+        <button class="btn small ghost" type="button" id="sig-tamper">Tamper in transit</button>
+      </div>
+
+      <div class="sigline">signature <code id="sig-out">—</code></div>
+      <div class="readout"><span class="pill" id="sig-status">unsigned</span></div>
+      <p class="readout" id="sig-explain">Sign the message first, then edit it or use the tamper button.</p>
+      <p class="demo-note" style="margin-top:14px">The check is a toy hash, not the Ed25519 curve. The property being shown — one changed character invalidates the signature — is the real one.</p>
+    </div>
+  </section>
+
+  <section class="section" id="postquantum">
+    <div class="secno">05 — POST-QUANTUM</div>
+    <h2>A lock made of noise</h2>
+    <div class="prose">
+      <p>Shor's algorithm factors integers and solves discrete logarithms in polynomial time, which takes out RSA, Diffie-Hellman and every elliptic-curve scheme at once. Grover's algorithm halves the effective strength of a symmetric key, which is why the long-term advice is AES-256 rather than AES-128.</p>
+      <p>ML-KEM, standardised as FIPS 203 in August 2024, replaces the key-exchange half. It is a KEM, not a cipher: it produces a 32-byte shared secret that then keys AES. Its security rests on a lattice problem — recover a small secret vector from noisy linear equations. Add no noise and the equations solve with linear algebra. Add a little and the secret disappears into the blur.</p>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div>
+          <div class="demo-label">Interactive 05a</div>
+          <div class="demo-title">Hide a secret in the noise</div>
+        </div>
+      </div>
+
+      <div class="rangeval"><span>noise</span><output id="lat-noise-val">0.20</output></div>
+      <input type="range" id="lat-noise" min="0" max="100" value="20" aria-label="Noise level">
+      <svg id="lat-svg" viewBox="0 0 720 320" role="img" aria-label="Scatter plot of noisy linear samples. A dashed line shows the true secret slope; a solid line shows the slope recovered by least squares." style="margin-top:8px"></svg>
+      <p class="readout">true slope <code>1.90</code> · recovered <code id="lat-fit-val">1.90</code></p>
+      <p class="demo-note">A one-dimensional toy of the lattice problem. Real ML-KEM hides a vector of 256-coefficient polynomials, not a single slope, but the trick is the same.</p>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div>
+          <div class="demo-label">Interactive 05b</div>
+          <div class="demo-title">Decoding at the edge of failure</div>
+        </div>
+      </div>
+
+      <div class="kem-bit" id="kem-bit">
+        <button class="btn small active" type="button" data-bit="0">Message bit 0</button>
+        <button class="btn small" type="button" data-bit="1">Message bit 1</button>
+      </div>
+
+      <div class="rangeval" style="margin-top:12px"><span>noise σ</span><output id="kem-noise-val">240</output></div>
+      <input type="range" id="kem-noise" min="0" max="900" value="240" aria-label="Noise standard deviation">
+
+      <svg id="kem-svg" viewBox="0 0 720 130" role="img" aria-label="Number line from 0 to q showing where noisy samples land. Samples in the wrong region cause a decoding error." style="margin-top:10px"></svg>
+      <div class="gauge-labels"><span>0</span><span>q/4</span><span>q/2</span><span>3q/4</span><span>q = 3329</span></div>
+
+      <p class="readout"><span class="pill ok" id="kem-status">ok</span> &nbsp;error rate over 800 trials <b id="kem-rate">0%</b></p>
+      <p class="demo-note">Each bit is carried by many coefficients. While the noise stays under <code>q/4 ≈ 832</code>, rounding recovers it. Past that, decapsulation fails — and the receiver answers with an unrelated key, so the attacker cannot tell.</p>
+    </div>
+
+    <div class="prose">
+      <p>The real parameters keep that failure probability between 2<sup>−139</sup> and 2<sup>−174</sup>, depending on the parameter set. Decoding works because each message bit is placed at 0 or q/2 and spread across many coefficients, so the accumulated error has room to stay well under the midpoint. When it does cross, the receiver re-encrypts the decoded message and compares. If the ciphertext does not match, it derives a pseudorandom key from a secret value instead. The caller gets 32 bytes either way. That is implicit rejection, and it is what makes ML-KEM secure against chosen-ciphertext attacks.</p>
+      <p>Almost nobody deploys ML-KEM alone yet. X25519MLKEM768 runs both exchanges and concatenates the shared secrets, so the connection survives a break in either one. It is already the default in Chrome and a large share of TLS 1.3 traffic.</p>
+    </div>
+
+    <div class="flow" aria-label="Hybrid key exchange">
+      <span class="node kex">X25519<br><small>32 B secret</small></span>
+      <span class="arrow">+</span>
+      <span class="node kex">ML-KEM-768<br><small>32 B secret</small></span>
+      <span class="arrow">→</span>
+      <span class="node kdf">concatenate<br><small>then HKDF</small></span>
+      <span class="arrow">→</span>
+      <span class="node aead">one session key</span>
+    </div>
+  </section>
+
+  <section class="section" id="compose">
+    <div class="secno">06 — COMPOSITION</div>
+    <h2>What a TLS handshake actually does</h2>
+    <div class="prose">
+      <p>None of these methods is used by itself. A TLS 1.3 connection is a fixed sequence that feeds each one into the next. Step through it and watch which primitive is doing which job.</p>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div>
+          <div class="demo-label">Interactive 06</div>
+          <div class="demo-title">TLS 1.3, one step at a time</div>
+        </div>
+      </div>
+
+      <div class="stepper" id="tls-dots" role="tablist" aria-label="Handshake steps"></div>
+      <div class="detail" id="tls-detail" aria-live="polite"></div>
+      <div class="stepnav">
+        <button class="btn ghost small" type="button" id="tls-prev">← Back</button>
+        <button class="btn small" type="button" id="tls-next">Next →</button>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>Two details are easy to miss. Everything after ServerHello is encrypted under keys derived from the key share, including the certificate. And the ephemeral secrets are discarded at the end, which gives forward secrecy: stealing the server's long-term key later does not decrypt recorded sessions.</p>
+    </div>
+  </section>
+
+  <section class="section" id="fail">
+    <div class="secno">07 — FAILURE MODES</div>
+    <h2>Where it actually breaks</h2>
+    <div class="prose">
+      <p>Almost nobody breaks AES or RSA by solving the underlying math. The failures are composition and implementation. Four scenarios, all taken from real incidents in some form. Pick the consequence.</p>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <div>
+          <div class="demo-label">Interactive 07</div>
+          <div class="demo-title">Spot the bug</div>
+        </div>
+      </div>
+
+      <div class="quiz-item" data-answer="1">
+        <p class="qtext">You deploy AES-GCM and accidentally reuse a nonce for two messages.</p>
+        <button class="opt" type="button">Only integrity breaks; confidentiality holds.</button>
+        <button class="opt" type="button">Both confidentiality and integrity can break.</button>
+        <button class="opt" type="button">Nothing breaks, because the tag still protects each message.</button>
+        <div class="why" hidden>The same keystream encrypts both messages, so XORing the ciphertexts cancels it and recovers the XOR of the plaintexts. GCM's authentication subkey can also be recovered, which lets an attacker forge tags.</div>
+      </div>
+
+      <div class="quiz-item" data-answer="1">
+        <p class="qtext">You encrypt with raw RSA and no padding.</p>
+        <button class="opt" type="button">Safe, as long as the key is 4096 bits.</button>
+        <button class="opt" type="button">Deterministic and malleable.</button>
+        <button class="opt" type="button">Only weak against a quantum computer.</button>
+        <div class="why" hidden>Identical messages give identical ciphertexts, and multiplying two ciphertexts multiplies the plaintexts. OAEP padding fixes both, and the padding check needs to be constant-time.</div>
+      </div>
+
+      <div class="quiz-item" data-answer="1">
+        <p class="qtext">A TLS terminator is configured to drop the ML-KEM share and fall back to X25519.</p>
+        <button class="opt" type="button">Still post-quantum safe, thanks to forward secrecy.</button>
+        <button class="opt" type="button">Vulnerable to harvest-now-decrypt-later.</button>
+        <button class="opt" type="button">Breaks integrity but not confidentiality.</button>
+        <div class="why" hidden>Forward secrecy protects against future key compromise, not against someone recording the X25519 exchange today and breaking it with a quantum computer later. The recorded handshake is the whole attack.</div>
+      </div>
+
+      <div class="quiz-item" data-answer="1">
+        <p class="qtext">Your code compares a 32-byte MAC with <code>==</code> and returns on the first mismatch.</p>
+        <button class="opt" type="button">Fine, because the MAC is not secret.</button>
+        <button class="opt" type="button">Leaks the correct prefix one byte at a time.</button>
+        <button class="opt" type="button">Only matters on a shared Wi-Fi network.</button>
+        <div class="why" hidden>The comparison time depends on how many leading bytes match, so an attacker can guess the tag byte by byte. Use a constant-time comparison, which every serious crypto library provides.</div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>The pattern is consistent: the cryptography is usually fine and the code around it is not. Use a reviewed library, a high-level protocol like TLS or Noise, and as few custom constructions as you can get away with.</p>
+    </div>
+
+    <h3>The five at a glance</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Job</th><th>Secret it protects</th><th>Breaks if</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>AES-256-GCM</code></td><td>Encrypt and authenticate</td><td>A shared key</td><td>A nonce repeats</td></tr>
+          <tr><td><code>X25519</code></td><td>Agree a key</td><td>Ephemeral scalars</td><td>A quantum computer runs Shor</td></tr>
+          <tr><td><code>RSA-2048</code></td><td>Wrap a key, or sign</td><td>Factoring <em>n</em></td><td>Padding is wrong, or Shor</td></tr>
+          <tr><td><code>Ed25519</code></td><td>Sign</td><td>Elliptic-curve discrete log</td><td>A nonce repeats, or Shor</td></tr>
+          <tr><td><code>ML-KEM-768</code></td><td>Agree a key</td><td>Lattice noise</td><td>New cryptanalysis (none known)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="end">
+    <div class="prose">
+      <p>Encryption is not a single clever operation. It is a pipeline of small, well-understood ones, each covering for the others' weaknesses. The symmetric cipher is fast but needs a shared key. The key exchange creates that key but needs a hard problem. The signature proves who is on the other end. The padding and the tags are what stop the whole thing from being quietly malleable.</p>
+      <p>If you remember one thing: the maths is the easy part. Key management, nonce discipline and constant-time code are where these systems fail.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="sitefoot">
+    A single self-contained HTML file, no libraries. Interactive numbers are toy-sized where the caption says so; the prose follows FIPS 203, RFC 8446 and RFC 7748. Set in Josefin Sans and a system serif.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var NS = "http://www.w3.org/2000/svg";
+  var enc = new TextEncoder();
+  var dec = new TextDecoder();
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function svgEl(tag, attrs){
+    var n = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function hex(bytes, sep){
+    var s = [];
+    for (var i = 0; i < bytes.length; i++){
+      s.push(("0" + bytes[i].toString(16)).slice(-2));
+    }
+    return s.join(sep || " ");
+  }
+  function rndBytes(n){
+    var a = new Uint8Array(n);
+    try { crypto.getRandomValues(a); }
+    catch (e){ for (var i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256); }
+    return a;
+  }
+  function xorBytes(a, b){
+    var n = Math.min(a.length, b.length), o = new Uint8Array(n);
+    for (var i = 0; i < n; i++) o[i] = a[i] ^ b[i];
+    return o;
+  }
+  function fillBytes(host, bytes){
+    host.textContent = "";
+    var max = 32, n = Math.min(bytes.length, max);
+    for (var i = 0; i < n; i++){
+      var b = el("span", "byte");
+      b.textContent = ("0" + bytes[i].toString(16)).slice(-2);
+      host.appendChild(b);
+    }
+    if (bytes.length > max) host.appendChild(el("span", "byte more", "+" + (bytes.length - max)));
+  }
+
+  /* ---------------- progress + nav ---------------- */
+  var bar = $("#progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var links = $$(".tocbar a");
+  var secs = [];
+  links.forEach(function(a){
+    var t = $(a.getAttribute("href"));
+    if (t) secs.push({ a: a, t: t });
+  });
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.remove("active"); });
+        for (var i = 0; i < secs.length; i++){
+          if (secs[i].t === e.target){ secs[i].a.classList.add("active"); break; }
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secs.forEach(function(s){ io.observe(s.t); });
+  }
+
+  /* ---------------- 01 keystream ---------------- */
+  function mix32(x){
+    x ^= x >>> 16; x = Math.imul(x, 0x7feb352d);
+    x ^= x >>> 15; x = Math.imul(x, 0x846ca68b);
+    x ^= x >>> 16; return x >>> 0;
+  }
+  function keystream(key, nonce, len){
+    var seed = 2166136261;
+    var i;
+    for (i = 0; i < key.length; i++){ seed ^= key[i]; seed = Math.imul(seed, 16777619); }
+    for (i = 0; i < nonce.length; i++){ seed ^= nonce[i]; seed = Math.imul(seed, 16777619); }
+    var out = new Uint8Array(len), s = seed >>> 0;
+    for (i = 0; i < len; i++){
+      s = mix32((s + Math.imul(i, 0x9e3779b9)) | 0);
+      out[i] = s & 255;
+    }
+    return out;
+  }
+  function printable(bytes){
+    var s = "";
+    for (var i = 0; i < bytes.length; i++){
+      var c = bytes[i];
+      s += (c >= 32 && c < 127) ? String.fromCharCode(c) : "·";
+    }
+    return s;
+  }
+
+  var KS = { key: rndBytes(16), nonce: rndBytes(4) };
+
+  function ksRender(){
+    var msg = enc.encode($("#ks-msg").value || "");
+    var k = keystream(KS.key, KS.nonce, Math.max(msg.length, 1));
+    var c = xorBytes(msg, k.slice(0, msg.length));
+    fillBytes($("#ks-pt"), msg);
+    fillBytes($("#ks-ks"), k.slice(0, msg.length));
+    fillBytes($("#ks-ct"), c);
+    $("#ks-key").textContent = hex(KS.key, " ");
+    $("#ks-nonce").textContent = hex(KS.nonce, " ");
+    if (!$("#ks-reuse-panel").hidden) ksReuse();
+  }
+  function ksReuse(){
+    var m1 = enc.encode($("#ks-msg").value || "");
+    var m2 = enc.encode($("#ks-msg2").value || "");
+    var len = Math.max(m1.length, m2.length, 1);
+    var k = keystream(KS.key, KS.nonce, len);
+    var c1 = xorBytes(m1, k.slice(0, m1.length));
+    var c2 = xorBytes(m2, k.slice(0, m2.length));
+    var x = xorBytes(c1, c2);
+    fillBytes($("#ks-c1"), c1);
+    fillBytes($("#ks-c2"), c2);
+    fillBytes($("#ks-xor"), x);
+    var rec = xorBytes(x, m2);
+    $("#ks-rec-text").textContent = "“" + printable(rec) + "”";
+  }
+
+  $("#ks-msg").addEventListener("input", ksRender);
+  $("#ks-msg2").addEventListener("input", ksReuse);
+  $("#ks-regen").addEventListener("click", function(){
+    KS.key = rndBytes(16); KS.nonce = rndBytes(4); ksRender();
+  });
+  $("#ks-reuse").addEventListener("change", function(){
+    $("#ks-reuse-panel").hidden = !this.checked;
+    if (this.checked) ksReuse();
+  });
+  ksRender();
+
+  /* ---------------- 02 diffie-hellman ---------------- */
+  var DHP = 23, DHG = 5;
+  function modpow(b, e, m){
+    b = b % m; var r = 1;
+    while (e > 0){
+      if (e & 1) r = (r * b) % m;
+      b = (b * b) % m; e >>= 1;
+    }
+    return r;
+  }
+  function dhRender(){
+    var a = +$("#dh-a").value, b = +$("#dh-b").value;
+    var A = modpow(DHG, a, DHP), B = modpow(DHG, b, DHP);
+    var S = modpow(B, a, DHP);
+    $("#dh-a-val").textContent = a;
+    $("#dh-b-val").textContent = b;
+    $("#dh-A").textContent = A;
+    $("#dh-B").textContent = B;
+    $("#dh-S").textContent = S;
+    $("#dh-eveA").textContent = A;
+    $("#dh-eveB").textContent = B;
+  }
+  var crackTimer = null;
+  $("#dh-a").addEventListener("input", dhRender);
+  $("#dh-b").addEventListener("input", dhRender);
+  $("#dh-crack").addEventListener("click", function(){
+    clearInterval(crackTimer);
+    var target = modpow(DHG, +$("#dh-a").value, DHP);
+    var out = $("#dh-crack-status");
+    var i = 1;
+    out.textContent = "trying a = 1…";
+    crackTimer = setInterval(function(){
+      out.textContent = "trying a = " + i + "…";
+      if (modpow(DHG, i, DHP) === target){
+        clearInterval(crackTimer);
+        var B = modpow(DHG, +$("#dh-b").value, DHP);
+        out.textContent = "found a = " + i + " → shared secret " + modpow(B, i, DHP);
+        return;
+      }
+      i++;
+      if (i >= DHP){
+        clearInterval(crackTimer);
+        out.textContent = "no match — try another secret";
+      }
+    }, 80);
+  });
+  dhRender();
+
+  /* ---------------- 03 RSA ---------------- */
+  var RN = 3233n, RE = 17n, RD = 2753n;
+  function bmodpow(b, e, m){
+    b = b % m; var r = 1n;
+    while (e > 0n){
+      if (e & 1n) r = (r * b) % m;
+      b = (b * b) % m; e >>= 1n;
+    }
+    return r;
+  }
+  function clampInt(v, lo, hi, fallback){
+    v = Math.floor(+v);
+    if (!isFinite(v)) v = fallback;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function rsaMsg(input){
+    return BigInt(clampInt(input.value, 2, 3232, 65));
+  }
+  function rsaRender(){
+    var m = rsaMsg($("#rsa-m"));
+    var c = bmodpow(m, RE, RN);
+    var d = bmodpow(c, RD, RN);
+    $("#rsa-c").textContent = c.toString();
+    $("#rsa-dec").textContent = d.toString();
+    var n = Number(m), ch = (n >= 32 && n < 127) ? " — the character “" + String.fromCharCode(n) + "”" : "";
+    $("#rsa-char").textContent = "Message " + n + ch + ". RSA never sees text, only an integer under n.";
+    $("#rsa-forge").textContent = "No private key needed — the product of two ciphertexts decrypts to the product of the messages.";
+  }
+  $("#rsa-m").addEventListener("input", rsaRender);
+  $("#rsa-m2").addEventListener("input", rsaRender);
+  $("#rsa-mult").addEventListener("click", function(){
+    var m1 = rsaMsg($("#rsa-m")), m2 = rsaMsg($("#rsa-m2"));
+    var c1 = bmodpow(m1, RE, RN), c2 = bmodpow(m2, RE, RN);
+    var prod = (c1 * c2) % RN;
+    var plain = bmodpow(prod, RD, RN);
+    $("#rsa-forge").textContent = "c1 × c2 mod n = " + prod.toString() +
+      " → decrypts to " + plain.toString() +
+      ", which is m1 × m2 mod n (" + ((m1 * m2) % RN).toString() + "). Forged without d.";
+  });
+  rsaRender();
+
+  /* ---------------- 04 signature ---------------- */
+  var SIG_SECRET = "demo-signing-key";
+  function toyHash(str){
+    var bytes = enc.encode(str + "|" + SIG_SECRET);
+    var h1 = 0x811c9dc5 >>> 0, h2 = 0x1000193 >>> 0;
+    for (var i = 0; i < bytes.length; i++){
+      h1 = Math.imul(h1 ^ bytes[i], 16777619) >>> 0;
+      h2 = Math.imul(h2 ^ ((bytes[i] * 31) & 255), 2246822519) >>> 0;
+    }
+    var a = ("00000000" + h1.toString(16)).slice(-8);
+    var b = ("00000000" + h2.toString(16)).slice(-8);
+    return a + b + a + b;
+  }
+  var sigState = { sig: null };
+  function sigStatus(kind, label){
+    var p = $("#sig-status");
+    p.className = "pill" + (kind ? " " + kind : "");
+    p.textContent = label;
+  }
+  function sigVerify(){
+    if (!sigState.sig){
+      sigStatus("", "unsigned");
+      $("#sig-explain").textContent = "Sign the message first, then edit it or use the tamper button.";
+      return;
+    }
+    var now = toyHash($("#sig-msg").value);
+    if (now === sigState.sig){
+      sigStatus("ok", "valid signature");
+      $("#sig-explain").textContent = "The message still matches the bytes that were signed.";
+    } else {
+      sigStatus("bad", "signature does not match");
+      $("#sig-explain").textContent = "The message changed after signing, so the verifier rejects it.";
+    }
+  }
+  $("#sig-sign").addEventListener("click", function(){
+    sigState.sig = toyHash($("#sig-msg").value);
+    $("#sig-out").textContent = sigState.sig;
+    sigStatus("ok", "valid signature");
+    $("#sig-explain").textContent = "Signature computed over “" + $("#sig-msg").value + "”. Now edit the message and watch the check fail.";
+  });
+  $("#sig-tamper").addEventListener("click", function(){
+    var m = $("#sig-msg").value;
+    $("#sig-msg").value = m ? m.slice(0, -1) + (m.slice(-1) === "!" ? "?" : "!") : "tampered";
+    sigVerify();
+  });
+  $("#sig-msg").addEventListener("input", sigVerify);
+
+  /* ---------------- 05a lattice ---------------- */
+  var LX = function(v){ return 50 + (v + 1) / 2 * 640; };
+  var LY = function(v){ return 280 - (v + 3.5) / 7 * 250; };
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  (function latInit(){
+    var svg = $("#lat-svg");
+    var grid = svgEl("g", { stroke: "#ece5d7", "stroke-width": 1 });
+    for (var i = 0; i <= 8; i++){
+      var x = 50 + i * 80;
+      grid.appendChild(svgEl("line", { x1: x, y1: 30, x2: x, y2: 280 }));
+    }
+    for (var j = 0; j <= 6; j++){
+      var y = 30 + j * (250 / 6);
+      grid.appendChild(svgEl("line", { x1: 50, y1: y, x2: 690, y2: y }));
+    }
+    svg.appendChild(grid);
+    svg.appendChild(svgEl("line", { x1: 50, y1: 280, x2: 690, y2: 280, stroke: "#cfc7b6", "stroke-width": 1.5 }));
+    svg.appendChild(svgEl("line", { x1: 370, y1: 275, x2: 370, y2: 30, stroke: "#cfc7b6", "stroke-width": 1.5, "stroke-dasharray": "3 4" }));
+    svg.appendChild(svgEl("line", { id: "lat-true", x1: LX(-1), y1: LY(-1.9), x2: LX(1), y2: LY(1.9),
+      stroke: "#b23a2a", "stroke-width": 1.8, "stroke-dasharray": "6 5", "stroke-linecap": "round" }));
+    svg.appendChild(svgEl("line", { id: "lat-fit", x1: LX(-1), y1: LY(-1.9), x2: LX(1), y2: LY(1.9),
+      stroke: "#2d5bd1", "stroke-width": 2, "stroke-linecap": "round" }));
+    svg.appendChild(svgEl("g", { id: "lat-points" }));
+    var leg = svgEl("g");
+    leg.appendChild(svgEl("line", { x1: 56, y1: 46, x2: 84, y2: 46, stroke: "#b23a2a", "stroke-width": 1.8, "stroke-dasharray": "5 4" }));
+    var t1 = svgEl("text", { x: 90, y: 50, class: "svg-note" }); t1.textContent = "true slope";
+    leg.appendChild(t1);
+    leg.appendChild(svgEl("line", { x1: 176, y1: 46, x2: 204, y2: 46, stroke: "#2d5bd1", "stroke-width": 2 }));
+    var t2 = svgEl("text", { x: 210, y: 50, class: "svg-note" }); t2.textContent = "best fit";
+    leg.appendChild(t2);
+    svg.appendChild(leg);
+  })();
+
+  function latDraw(){
+    var noise = (+$("#lat-noise").value) / 100;
+    var rnd = mulberry32(4242);
+    var pts = [], sxx = 0, sxy = 0, i;
+    for (i = 0; i < 30; i++){
+      var a = rnd() * 2 - 1;
+      var g = (rnd() + rnd() + rnd() + rnd() - 2);
+      var y = 1.9 * a + g * noise * 3.1;
+      pts.push({ a: a, y: y });
+      sxx += a * a; sxy += a * y;
+    }
+    var slope = sxy / sxx;
+    var ptsG = $("#lat-points");
+    ptsG.textContent = "";
+    pts.forEach(function(p){
+      ptsG.appendChild(svgEl("circle", {
+        cx: LX(p.a), cy: LY(p.y), r: 3.6, fill: "#2d5bd1", "fill-opacity": .72
+      }));
+    });
+    var trueLine = $("#lat-true"), fit = $("#lat-fit");
+    trueLine.setAttribute("x1", LX(-1)); trueLine.setAttribute("y1", LY(-1.9));
+    trueLine.setAttribute("x2", LX(1));  trueLine.setAttribute("y2", LY(1.9));
+    fit.setAttribute("x1", LX(-1)); fit.setAttribute("y1", LY(-slope));
+    fit.setAttribute("x2", LX(1));  fit.setAttribute("y2", LY(slope));
+    $("#lat-fit-val").textContent = slope.toFixed(2);
+    $("#lat-noise-val").textContent = noise.toFixed(2);
+  }
+  $("#lat-noise").addEventListener("input", latDraw);
+  latDraw();
+
+  /* ---------------- 05b decoding gauge ---------------- */
+  var KQ = 3329;
+  var kemState = { bit: 0 };
+  var kb1 = KQ / 4, kb2 = 3 * KQ / 4;
+  var GX = function(v){ return 40 + Math.max(0, Math.min(KQ, v)) / KQ * 640; };
+  (function kemInit(){
+    var svg = $("#kem-svg");
+    var regions = [
+      { x: GX(0), w: GX(kb1) - GX(0), fill: "#eef3e9" },
+      { x: GX(kb1), w: GX(kb2) - GX(kb1), fill: "#e8eefc" },
+      { x: GX(kb2), w: GX(KQ) - GX(kb2), fill: "#eef3e9" }
+    ];
+    regions.forEach(function(r){
+      svg.appendChild(svgEl("rect", { x: r.x, y: 56, width: Math.max(0, r.w), height: 46, fill: r.fill, rx: 3 }));
+    });
+    svg.appendChild(svgEl("line", { x1: 40, y1: 102, x2: 680, y2: 102, stroke: "#cfc7b6", "stroke-width": 1.5 }));
+    [kb1, kb2].forEach(function(b){
+      svg.appendChild(svgEl("line", { x1: GX(b), y1: 48, x2: GX(b), y2: 110, stroke: "#b9b0a2", "stroke-width": 1, "stroke-dasharray": "3 4" }));
+    });
+    [[0, "0"], [KQ / 2, "q/2"], [KQ, "q"]].forEach(function(m){
+      svg.appendChild(svgEl("line", { x1: GX(m[0]), y1: 44, x2: GX(m[0]), y2: 112, stroke: "#a49a87", "stroke-width": 1.2 }));
+    });
+    svg.appendChild(svgEl("g", { id: "kem-dots" }));
+    svg.appendChild(svgEl("g", { id: "kem-target" }));
+  })();
+
+  function kemDraw(){
+    var sigma = +$("#kem-noise").value;
+    var bit = kemState.bit;
+    var rnd = mulberry32(909);
+    var dots = $("#kem-dots"), targetG = $("#kem-target");
+    dots.textContent = ""; targetG.textContent = "";
+    var target = bit ? KQ / 2 : 0;
+
+    targetG.appendChild(svgEl("polygon", {
+      points: (GX(target) - 5) + ",52 " + (GX(target) + 5) + ",52 " + GX(target) + ",44",
+      fill: "#1d7355", opacity: .8
+    }));
+
+    var errors = 0, samples = [], i;
+    for (i = 0; i < 9; i++){
+      var g = (rnd() + rnd() + rnd() + rnd() - 2);
+      var v = target + g * sigma;
+      var r = Math.round(2 * v / KQ);
+      var decoded = ((r % 2) + 2) % 2;
+      if (decoded !== bit) errors++;
+      samples.push(v);
+    }
+    samples.forEach(function(v, k){
+      var x = GX(v), y = 78 + ((k % 3) - 1) * 10;
+      var rr = Math.round(2 * v / KQ), dd = ((rr % 2) + 2) % 2;
+      dots.appendChild(svgEl("circle", {
+        cx: x, cy: y, r: 4.2,
+        fill: dd === bit ? "#1d7355" : "#b23a2a",
+        "fill-opacity": .85
+      }));
+    });
+
+    var trials = 800, fail = 0;
+    var rnd2 = mulberry32(77);
+    for (i = 0; i < trials; i++){
+      var g2 = (rnd2() + rnd2() + rnd2() + rnd2() - 2);
+      var v2 = target + g2 * sigma;
+      var r2 = Math.round(2 * v2 / KQ);
+      var d2 = ((r2 % 2) + 2) % 2;
+      if (d2 !== bit) fail++;
+    }
+    var rate = fail / trials * 100;
+    $("#kem-rate").textContent = rate < 0.05 ? "0%" : rate.toFixed(1) + "%";
+    $("#kem-noise-val").textContent = sigma;
+    var pill = $("#kem-status");
+    if (errors === 0){ pill.className = "pill ok"; pill.textContent = "decodes"; }
+    else { pill.className = "pill bad"; pill.textContent = "rejected (implicit)"; }
+  }
+  $("#kem-noise").addEventListener("input", kemDraw);
+  $$("#kem-bit .btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      kemState.bit = +b.getAttribute("data-bit");
+      $$("#kem-bit .btn").forEach(function(x){ x.classList.toggle("active", x === b); });
+      kemDraw();
+    });
+  });
+  kemDraw();
+
+  /* ---------------- 06 TLS stepper ---------------- */
+  var steps = [
+    {
+      from: "client",
+      title: "ClientHello",
+      text: "The client offers a key share for X25519MLKEM768: a 32-byte X25519 public key and a 1,184-byte ML-KEM encapsulation key, plus the cipher suites it supports.",
+      chips: ["X25519 pk · 32 B", "ML-KEM ek · 1184 B", "TLS_AES_256_GCM_SHA384"]
+    },
+    {
+      from: "server",
+      title: "ServerHello",
+      text: "The server picks the suite and returns its own X25519 share plus an ML-KEM ciphertext, encapsulated to the client's key. The 1,088-byte ciphertext is the larger half of the post-quantum handshake.",
+      chips: ["X25519 pk · 32 B", "ML-KEM ct · 1088 B"]
+    },
+    {
+      from: "both",
+      title: "Shared secret",
+      text: "Each side derives two secrets: the X25519 point and the ML-KEM shared key. They are concatenated. If either method survives, so does the connection.",
+      chips: ["concat · 64 B"]
+    },
+    {
+      from: "both",
+      title: "Key schedule",
+      text: "HKDF-Extract turns the concatenated secret into a root key. HKDF-Expand-Label derives separate handshake traffic keys for each direction. Everything after ServerHello is encrypted.",
+      chips: ["\"c hs traffic\"", "\"s hs traffic\""]
+    },
+    {
+      from: "server",
+      title: "Authenticate",
+      text: "The server sends its certificate chain and signs the handshake transcript. The client verifies it. Finished messages are MACs over everything exchanged so far, so any edit breaks the handshake.",
+      chips: ["Certificate", "CertificateVerify", "Finished"]
+    },
+    {
+      from: "both",
+      title: "Application data",
+      text: "Application keys are derived the same way. AES-256-GCM encrypts and authenticates each record. The ephemeral secrets are discarded, so a later key compromise does not decrypt this session.",
+      chips: ["AES-256-GCM", "forward secrecy"]
+    }
+  ];
+  var tlsI = 0;
+  function tlsRender(){
+    var detail = $("#tls-detail");
+    detail.textContent = "";
+    var s = steps[tlsI];
+    var who = s.from === "client" ? "client → server" : s.from === "server" ? "server → client" : "both sides";
+    detail.appendChild(el("div", "who", who));
+    detail.appendChild(el("h3", "", s.title));
+    detail.appendChild(el("p", "", s.text));
+    var wrap = el("div", "");
+    s.chips.forEach(function(c){ wrap.appendChild(el("span", "chip", c)); });
+    detail.appendChild(wrap);
+    $$("#tls-dots .stepdot").forEach(function(b, i){ b.classList.toggle("active", i === tlsI); });
+    $("#tls-prev").disabled = tlsI === 0;
+    $("#tls-next").disabled = tlsI === steps.length - 1;
+  }
+  steps.forEach(function(s, i){
+    var b = el("button", "stepdot", String(i + 1));
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-label", "Step " + (i + 1) + ": " + s.title);
+    b.addEventListener("click", function(){ tlsI = i; tlsRender(); });
+    $("#tls-dots").appendChild(b);
+  });
+  $("#tls-prev").addEventListener("click", function(){ if (tlsI > 0){ tlsI--; tlsRender(); } });
+  $("#tls-next").addEventListener("click", function(){ if (tlsI < steps.length - 1){ tlsI++; tlsRender(); } });
+  tlsRender();
+
+  /* ---------------- 07 quiz ---------------- */
+  $$(".quiz-item").forEach(function(q){
+    var opts = $$(".opt", q);
+    var correct = +q.getAttribute("data-answer");
+    opts.forEach(function(b, i){
+      b.addEventListener("click", function(){
+        if (q.getAttribute("data-done")) return;
+        q.setAttribute("data-done", "1");
+        if (i === correct) b.classList.add("correct");
+        else { b.classList.add("wrong"); opts[correct].classList.add("correct"); }
+        $(".why", q).hidden = false;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

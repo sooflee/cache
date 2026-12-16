@@ -1,0 +1,752 @@
+<!doctype html>
+<html class="cache-narrow" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The $40 Jacket &mdash; cache</title>
+<meta name="description" content="A $175 Quince overshirt, a $695 Theory jacket and a $2,495 Eleventy jacket walk into a cost model. The wool in all three is worth about $40.">
+<link rel="canonical" href="https://cache.bwang.io/reading/wool-jacket-prices/index.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The $40 Jacket">
+<meta property="og:description" content="A $175 Quince overshirt, a $695 Theory jacket and a $2,495 Eleventy jacket walk into a cost model. The wool in all three is worth about $40.">
+<meta property="og:url" content="https://cache.bwang.io/reading/wool-jacket-prices/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%20fill%3D%27none%27%20stroke%3D%27%23357BB3%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%204%2028%2010%2016%2016%204%2010Z%27/%3E%3Cpath%20d%3D%27M4%2016%2016%2022%2028%2016%27/%3E%3Cpath%20d%3D%27M4%2022%2016%2028%2028%2022%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-regular.woff2') format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-600.woff2') format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:700;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-700.woff2') format('woff2')}
+
+:root{
+  --paper:#f5f0e6;
+  --card:#fffdf7;
+  --ink:#1a1611;
+  --body:#2f2921;
+  --muted:#6d6253;
+  --line:#e1d6c4;
+  --wool:#7d4b32;
+  --ochre:#b57a3c;
+  --rust:#a3432c;
+  --slate:#4e5d68;
+  --cream:#efe6d6;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--body);background:var(--paper);
+  font-family:var(--serif);font-size:17px;line-height:1.7;
+  background-image:radial-gradient(rgba(90,70,40,.05) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 26px}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--wool);
+  transform:scaleX(0);transform-origin:0 50%;z-index:100;transition:transform .08s linear}
+
+.masthead{padding:56px 0 0}
+.kicker{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--wool)}
+h1{font-family:'Josefin Sans',var(--sans);font-weight:700;font-size:clamp(26px,3.6vw,38px);
+  line-height:1.14;letter-spacing:-.01em;color:var(--ink);margin:16px 0 0;max-width:20ch}
+.lead{font-size:18px;line-height:1.55;color:#443c30;max-width:35em;margin:16px 0 0}
+.lead strong{color:var(--ink);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  font:500 13px/1.4 var(--sans);color:var(--muted);margin-top:18px}
+.meta .dot{width:3px;height:3px;border-radius:50%;background:#b9ac97}
+
+.tocbar{position:sticky;top:0;z-index:40;margin-top:24px;
+  background:rgba(245,240,230,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.tocbar .wrap{max-width:720px;display:flex;gap:14px;overflow-x:auto;padding-top:12px;padding-bottom:12px;
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+.tocbar .wrap::-webkit-scrollbar{display:none}
+.tocbar a{flex:none;font:600 10.5px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;
+  color:#8d806c;text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent}
+.tocbar a:hover{color:var(--ink)}
+.tocbar a.active{color:var(--wool);border-bottom-color:var(--wool)}
+
+.section{padding-top:56px;scroll-margin-top:52px}
+.section:first-of-type{padding-top:46px}
+.secno{font:600 11.5px/1 var(--mono);letter-spacing:.1em;color:var(--wool);margin-bottom:10px}
+h2{font-family:'Josefin Sans',var(--sans);font-weight:700;font-size:23px;
+  line-height:1.25;letter-spacing:-.005em;color:var(--ink);margin:0 0 14px;max-width:30ch}
+h3{font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:18px;line-height:1.3;
+  color:var(--ink);margin:26px 0 6px}
+.prose p{margin:0 0 16px;max-width:36.5em}
+.prose a{color:var(--wool);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+.prose strong{color:var(--ink);font-weight:600}
+.prose code,.note code{font-family:var(--mono);font-size:.82em;background:var(--cream);
+  padding:1px 5px;border-radius:4px;color:#4d4233}
+sup{font-size:.62em;line-height:0}
+
+/* ---------- three cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+.jcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 18px 38px -34px rgba(60,40,10,.55)}
+.swatch{height:56px;position:relative}
+.swatch.e{background:linear-gradient(120deg,#8b5a3c,#a9744c 55%,#7a4a30)}
+.swatch.t{background:linear-gradient(120deg,#5b6570,#77828c 60%,#4c5661)}
+.swatch.q{background:linear-gradient(120deg,#a98d6c,#c2aa8b 60%,#95795a)}
+.jcard .body{padding:14px 15px 16px}
+.jcard .brand{font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.jcard .name{font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:15px;line-height:1.28;
+  color:var(--ink);margin:6px 0 10px;min-height:2.56em}
+.jcard .price{font-family:'Josefin Sans',var(--sans);font-weight:700;font-size:26px;line-height:1;
+  color:var(--ink)}
+.jcard .price small{display:block;font:500 11px/1.4 var(--sans);color:var(--muted);margin-top:6px;
+  font-family:var(--sans)}
+.jcard dl{margin:12px 0 0;padding:0;border-top:1px solid var(--line);padding-top:10px}
+.jcard dt{font:600 9.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#9a8d78;
+  margin-top:7px}
+.jcard dd{margin:2px 0 0;font:400 12px/1.45 var(--sans);color:#4a4135}
+.sources{font:400 12px/1.6 var(--sans);color:var(--muted);margin:10px 0 0!important}
+.sources a{color:var(--wool);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+
+/* ---------- chart cards ---------- */
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;
+  margin:26px 0 10px;box-shadow:0 24px 48px -40px rgba(50,36,10,.55)}
+.chart-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:18px}
+.chart-label{font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wool)}
+.chart-title{font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:16px;line-height:1.3;
+  color:var(--ink);margin-top:6px}
+.chart-note{font:400 12.5px/1.5 var(--sans);color:var(--muted);margin:14px 0 0}
+
+.ladder{margin-top:4px}
+.lrow{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin:14px 0}
+.lmeta{text-align:right}
+.lmeta b{display:block;font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:13.5px;color:var(--ink)}
+.lmeta span{display:block;font:500 11.5px/1.4 var(--mono);color:var(--muted);margin-top:2px}
+.ltrack{position:relative;height:36px;background:#faf6ee;border-radius:6px;
+  border:1px solid #eadfcd}
+.lbar{height:100%;width:0;background:#dfceb2;border-radius:5px 0 0 5px;
+  box-shadow:inset -1px 0 0 #c8b596;
+  transition:width 1s cubic-bezier(.2,.7,.2,1);position:relative;min-width:2px}
+.lcost{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--wool);
+  border-radius:5px 0 0 5px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.axis{display:grid;grid-template-columns:150px 1fr;gap:14px;margin-top:2px}
+.axis .ticks{position:relative;height:16px;font:500 10px/1 var(--mono);color:#9a8d78}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.axis .ticks span:first-child{transform:none}
+.axis .ticks span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font:500 12px/1.4 var(--sans);color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .l1{background:var(--wool)}
+.legend .l2{background:#e7dcc9;border:1px solid #d8c9b0}
+
+.cats{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.cat{font:600 11.5px/1 var(--sans);padding:8px 11px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:#6d6253;cursor:pointer;transition:.15s}
+.cat:hover{border-color:#c3b39a;color:var(--ink)}
+.cat.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.crow{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin:12px 0}
+.cmeta{text-align:right}
+.cmeta b{display:block;font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:13.5px;color:var(--ink)}
+.cmeta span{display:block;font:500 11.5px/1.4 var(--mono);color:var(--muted);margin-top:2px}
+.cbar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:#f4eee2;
+  border:1px solid #eadfcd}
+.seg{position:relative;border:0;padding:0;cursor:pointer;min-width:2px;
+  transition:opacity .2s,filter .2s;font:600 10px/1 var(--sans);color:#fff}
+.seg.fabric{background:var(--ochre)}
+.seg.labor{background:var(--rust)}
+.seg.trims{background:var(--slate)}
+.seg.rest{background:repeating-linear-gradient(45deg,#e6dbc9,#e6dbc9 6px,#f1e9db 6px,#f1e9db 12px);
+  color:#8a7d68}
+.seg span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.seg:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.seg.dim{opacity:.22;filter:saturate(.4)}
+.seg:not(.dim):hover{filter:brightness(1.08)}
+.cat-note{font:400 13px/1.6 var(--sans);color:var(--muted);margin:16px 0 0;padding-top:14px;
+  border-top:1px dashed var(--line);min-height:3.4em}
+.cat-note b{color:var(--ink);font-weight:600}
+
+/* ---------- verdicts ---------- */
+.verdict{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:20px 0;
+  border-top:1px solid var(--line)}
+.verdict:first-of-type{border-top:0}
+.verdict .who{font-family:'Josefin Sans',var(--sans);font-weight:600;font-size:16px;color:var(--ink)}
+.verdict .who span{display:block;font:500 11.5px/1.5 var(--mono);color:var(--muted);margin-top:4px}
+.verdict p{margin:0;font-size:16px;line-height:1.62;max-width:38em}
+
+/* ---------- checklist ---------- */
+.checks{list-style:none;padding:0;margin:18px 0}
+.checks li{position:relative;padding:0 0 14px 26px;max-width:40em}
+.checks li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;
+  border:1.5px solid var(--wool);border-radius:2px}
+.checks b{color:var(--ink)}
+
+.note{border-left:2px solid var(--ochre);padding:2px 0 2px 16px;margin:22px 0;color:#4d4233;
+  font-style:italic;max-width:40em}
+.method{background:#f0e8da;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  margin:24px 0;font:400 13px/1.65 var(--sans);color:#554b3d}
+.method b{color:var(--ink)}
+.method a{color:var(--wool);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+.method p{margin:0 0 8px}
+.method p:last-child{margin-bottom:0}
+.sitefoot{margin:70px 0 56px;padding-top:20px;border-top:1px solid var(--line);
+  font:400 12px/1.7 var(--sans);color:var(--muted);max-width:44em}
+
+@media (max-width:1050px){.tocbar{position:static}}
+@media (max-width:760px){
+  body{font-size:17px}
+  .tocbar .wrap{flex-wrap:wrap;gap:8px 12px;overflow:visible;padding-top:10px;padding-bottom:10px;
+    -webkit-mask-image:none;mask-image:none}
+  .wrap{padding:0 18px}
+  .masthead{padding-top:40px}
+  .lead{font-size:17.5px}
+  .cards{grid-template-columns:1fr}
+  .jcard{display:grid;grid-template-columns:76px 1fr}
+  .swatch{height:100%}
+  .jcard .name{min-height:0}
+  .lrow,.crow{grid-template-columns:110px 1fr;gap:10px}
+  .axis{grid-template-columns:110px 1fr;gap:10px}
+  .lmeta b,.cmeta b{font-size:13px}
+  .lmeta span,.cmeta span{font-size:10.5px}
+  .verdict{grid-template-columns:1fr;gap:6px}
+  .chart{padding:16px;border-radius:14px}
+  .seg span{display:none}
+  .section{padding-top:58px}
+}
+</style>
+</head>
+<body>
+<style>@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-regular.woff2') format('woff2');}@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;src:url('../../assets/fonts/inside/josefin-sans-v15-latin-600.woff2') format('woff2');}@keyframes cacheFadeIn{from{opacity:0;}to{opacity:1;}}body{animation:cacheFadeIn .4s ease both;}</style><style>
+@view-transition{navigation:auto;}
+.nav-float{position:fixed;top:22px;left:22px;z-index:2147483647;pointer-events:none;
+	font:400 14px/1.45 'Josefin Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+.nav-min-cb{position:absolute;width:0;height:0;opacity:0;pointer-events:none;}
+.nav-card{width:230px;max-height:calc(100vh - 44px);overflow-y:auto;
+	background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+	backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(140,140,140,.16);
+	border-radius:13px;padding:14px 0 16px;pointer-events:auto;transform-origin:top left;
+	transition:opacity .24s ease,transform .24s ease;}
+.nav-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px;}
+.nav-home{display:inline-flex;align-items:center;color:#9a9a9a;text-decoration:none;
+	padding:2px;transition:color .15s;}
+.nav-home:hover{color:#333;}
+.nav-mini{cursor:pointer;color:#c4c4c4;font-size:21px;line-height:.5;padding:0 3px 6px;
+	user-select:none;transition:color .15s;}
+.nav-mini:hover{color:#333;}
+.nav-restore{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:8px;
+	cursor:pointer;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+	backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(140,140,140,.2);
+	color:#555;border-radius:11px;padding:8px 14px;font-size:13px;user-select:none;
+	opacity:0;pointer-events:none;transition:opacity .2s ease;}
+.nav-restore::before{content:"";width:15px;height:11px;flex:none;color:#888;
+	background:linear-gradient(currentColor,currentColor) left top/100% 1.5px no-repeat,
+		linear-gradient(currentColor,currentColor) left center/100% 1.5px no-repeat,
+		linear-gradient(currentColor,currentColor) left bottom/100% 1.5px no-repeat;}
+.nav-restore:hover{color:#111;}
+.nav-min-cb:checked ~ .nav-card{opacity:0;transform:scale(.96) translateY(-6px);pointer-events:none;}
+.nav-min-cb:checked ~ .nav-restore{opacity:1;pointer-events:auto;}
+.nav-card a.item{display:block;padding:7px 20px;color:#333;text-decoration:none;
+	white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-card a.item:hover{background:#f6f6f6;color:#111;}
+.nav-card a.item.active{color:#357BB3;font-weight:600;box-shadow:inset 2px 0 0 #357BB3;}
+.nav-card a.item.pinned{color:#C2662D;font-weight:600;}
+.nav-card a.item.pinned:hover{background:#fbf3ec;color:#A2521F;}
+.nav-card .item.pending{display:block;padding:7px 20px;color:#b4b4b4;cursor:default;
+	white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-radio{position:absolute;opacity:0;pointer-events:none;}
+.nav-toggle{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:0 20px 12px;}
+.nav-toggle label{font-size:13px;font-weight:600;color:#c4c4c4;cursor:pointer;
+	padding:0 0 5px;border-bottom:2px solid transparent;user-select:none;}
+.nav-card #nav-cache:checked ~ .nav-toggle label[for=nav-cache],
+.nav-card #nav-reading:checked ~ .nav-toggle label[for=nav-reading],
+.nav-card #nav-standalone:checked ~ .nav-toggle label[for=nav-standalone],
+.nav-card #nav-private:checked ~ .nav-toggle label[for=nav-private]{
+	color:#111;border-bottom-color:#357BB3;}
+.nav-feed{display:none;}
+.nav-card #nav-cache:checked ~ .nf-cache{display:block;}
+.nav-card #nav-reading:checked ~ .nf-reading{display:block;}
+.nav-card #nav-standalone:checked ~ .nf-standalone{display:block;}
+.nav-card #nav-private:checked ~ .nf-private{display:block;}
+/* The private feed lists nothing until the browser has decrypted it, so the
+   tray entry is a padlocked link to the locked index rather than titles. */
+.nav-card a.item.locked{color:#8a8a8a;font-style:italic;}
+.nav-card a.item.locked::before{content:"\1F512\FE0E";font-style:normal;margin-right:6px;opacity:.55;}
+/* The panel is a left rail beside the centered column. Until the viewport is
+   wide enough for it to clear that column (same breakpoint as the article
+   outline), start it minimized: the pill shows by default and tapping it
+   expands the list. Otherwise the card slides out over the post text. */
+@media (max-width:1330px){
+	.nav-card{opacity:0;transform:scale(.96) translateY(-6px);pointer-events:none;}
+	.nav-restore{opacity:1;pointer-events:auto;}
+	.nav-min-cb:checked ~ .nav-card{opacity:1;transform:none;pointer-events:auto;}
+	.nav-min-cb:checked ~ .nav-restore{opacity:0;pointer-events:none;}
+}
+@media (max-width:700px){
+	.nav-card{width:min(230px,calc(100vw - 36px));}
+	/* Phones have no side gutter for the pill to live in, so the fixed
+	   "posts" control landed on top of the first line of every headline.
+	   Tuck it into the corner and reserve the strip it occupies. The
+	   :has() guard keeps the reserved space off pages with no tray (the
+	   homepage, standalone apps); doubling it out-specifies the theme's
+	   own !important body padding. */
+	.nav-float{top:12px;left:12px;}
+	html body:has(.nav-float):has(.nav-float){padding-top:56px!important;}
+	/* Plotly's zoom/pan/export bar is absolutely positioned past the right
+	   edge of a phone-width plot and was the one thing on the whole site
+	   forcing a horizontal scroll. It is a mouse affordance anyway. */
+	.js-plotly-plot .modebar{display:none!important;}
+	/* Grid and flex items default to min-width:auto, so a tile wider than its
+	   track refuses to shrink and pushes the page sideways instead. Let the
+	   tile rows shrink, and drop the supplier grid to one column. */
+	.stats,.suppliers-grid,.headrow,.flow{min-width:0;}
+	.stats>*,.suppliers-grid>*,.headrow>*,.flow>*{min-width:0;}
+	.suppliers-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion: reduce){
+	.nav-card,.nav-restore{transition:none;}
+}
+</style><div class="nav-float"><input type="checkbox" id="nav-min" class="nav-min-cb" aria-label="Minimize post list"><label class="nav-restore" for="nav-min" title="Show posts">posts</label><div class="nav-card"><div class="nav-head"><a class="nav-home" href="../../index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></a><label class="nav-mini" for="nav-min" title="Minimize" aria-label="Minimize">–</label></div><input type="radio" name="nav-feed" id="nav-cache" class="nav-radio"><input type="radio" name="nav-feed" id="nav-reading" class="nav-radio" checked><input type="radio" name="nav-feed" id="nav-standalone" class="nav-radio"><input type="radio" name="nav-feed" id="nav-private" class="nav-radio"><div class="nav-toggle"><label for="nav-cache">cache</label><label for="nav-reading">reading</label><label for="nav-standalone">standalone</label><label for="nav-private">private</label></div><div class="nav-feed nf-cache"><a class="item ext pinned" href="https://www.bwang.io/newsletter/" target="_blank" rel="noopener" title="Newsletter — external link, opens in a new tab" aria-label="Newsletter, opens in a new tab">Newsletter <span aria-hidden="true">↗</span></a><a class="item" href="../../cache/some-projects/index.html">Some Projects</a><a class="item" href="../../cache/practical-poker/index.html">Practical Poker</a><a class="item" href="../../cache/ecom-experiments/index.html">Ecom Experiments</a><a class="item" href="../../cache/why-crypto/index.html">Why Crypto</a><a class="item" href="../../cache/growing-peppers/index.html">Growing Peppers</a><a class="item" href="../../cache/book-reviews/index.html">Book Reviews</a><a class="item" href="../../cache/wasted-time/index.html">Dumb Poker</a><a class="item" href="../../cache/trading-automation/index.html">Trading Automation</a><a class="item" href="../../cache/api-in-rust/index.html">API in Rust</a><a class="item" href="../../cache/cicd-on-gcp/index.html">CI/CD on GCP + SQL</a><a class="item" href="../../cache/nomad-and-waypoint/index.html">Nomad &amp; Waypoint</a></div><div class="nav-feed nf-reading"><a class="item ext pinned" href="https://www.bwang.io/newsletter/" target="_blank" rel="noopener" title="Newsletter — external link, opens in a new tab" aria-label="Newsletter, opens in a new tab">Newsletter <span aria-hidden="true">↗</span></a><a class="item active" href="../../reading/wool-jacket-prices/index.html">The $40 Jacket</a><a class="item" href="../../reading/encryption-methods/index.html">How Encryption Actually Works</a><a class="item" href="../../reading/jaipur-self-play/index.html">Jaipur: Camels, Luck &amp; Going First</a><a class="item" href="../../reading/ipos-spacex/index.html">Will the SpaceX IPO Beat the Market?</a><a class="item" href="../../reading/iran-war/index.html">The Iran War</a><a class="item" href="../../reading/world-cup-2026/index.html">Who Will Win the 2026 World Cup?</a><a class="item" href="../../reading/spacs/index.html">Understanding SPACs</a><a class="item" href="../../reading/watches/index.html">Watches, Wine &amp; Real Estate</a><a class="item" href="../../reading/ncaa/index.html">Predicting March Madness 2026</a><span class="item pending">Predicting Smartphone Addiction</span><span class="item pending">Improving Kaggriculture Bot</span><span class="item pending">Open vs Closed Models</span><span class="item pending">Penetration Testing with Claude Code</span><span class="item pending">High Roller Ledger</span><span class="item pending">Anatomy of an iPhone</span></div><div class="nav-feed nf-standalone"><a class="item" href="../../tacos/">Taco Tuesday Atlas</a><a class="item ext" href="https://preflop1326.pages.dev" target="_blank" rel="noopener" title="Preflop Trainer — live external app, opens in a new tab" aria-label="Preflop Trainer, opens in a new tab">Preflop Trainer <span aria-hidden="true">↗</span></a><a class="item ext" href="https://homedle.pages.dev" target="_blank" rel="noopener" title="Homedle — live external app, opens in a new tab" aria-label="Homedle, opens in a new tab">Homedle <span aria-hidden="true">↗</span></a><a class="item ext" href="https://pokerdraft.onrender.com" target="_blank" rel="noopener" title="Decision Poker — live external app, opens in a new tab" aria-label="Decision Poker, opens in a new tab">Decision Poker <span aria-hidden="true">↗</span></a><a class="item ext" href="https://522b.pages.dev" target="_blank" rel="noopener" title="I Play Roulette to Pay Rent — live external app, opens in a new tab" aria-label="I Play Roulette to Pay Rent, opens in a new tab">I Play Roulette to Pay Rent <span aria-hidden="true">↗</span></a><a class="item ext" href="https://532b.pages.dev" target="_blank" rel="noopener" title="The Billowkin — live external app, opens in a new tab" aria-label="The Billowkin, opens in a new tab">The Billowkin <span aria-hidden="true">↗</span></a><a class="item ext" href="https://www.bwang.io/blackjack/" target="_blank" rel="noopener" title="Blackjack Trainer — live external app, opens in a new tab" aria-label="Blackjack Trainer, opens in a new tab">Blackjack Trainer <span aria-hidden="true">↗</span></a><a class="item ext" href="https://502b.pages.dev" target="_blank" rel="noopener" title="Pokemon Thuglife — live external app, opens in a new tab" aria-label="Pokemon Thuglife, opens in a new tab">Pokemon Thuglife <span aria-hidden="true">↗</span></a><a class="item" href="../../whismur/">Tone Skill Builder</a><a class="item ext" href="https://www.bwang.io/energy/" target="_blank" rel="noopener" title="Energy Trading Primer — live external app, opens in a new tab" aria-label="Energy Trading Primer, opens in a new tab">Energy Trading Primer <span aria-hidden="true">↗</span></a><a class="item ext" href="https://chansey.bwang.io" target="_blank" rel="noopener" title="Medical RAG — live external app, opens in a new tab" aria-label="Medical RAG, opens in a new tab">Medical RAG <span aria-hidden="true">↗</span></a><a class="item ext" href="https://arbitrage.bwang.io" target="_blank" rel="noopener" title="Arbitrage Finder — live external app, opens in a new tab" aria-label="Arbitrage Finder, opens in a new tab">Arbitrage Finder <span aria-hidden="true">↗</span></a><a class="item ext" href="https://stonks.bwang.io/" target="_blank" rel="noopener" title="Stock Picker — live external app, opens in a new tab" aria-label="Stock Picker, opens in a new tab">Stock Picker <span aria-hidden="true">↗</span></a></div><div class="nav-feed nf-private"><a class="item locked" href="../../private.html">unlock private posts</a></div></div></div>
+<div id="progress"></div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Price anatomy</div>
+    <h1>The $40 jacket</h1>
+    <p class="lead">Three wool jackets, priced at <strong>$175</strong>, <strong>$695</strong> and <strong>$2,495</strong>. I built a simple cost model for each because I wanted to know what the difference actually consists of. The wool, it turns out, is a small part of all three; the gap is mostly labour, channel and story, though not in the proportions the prices suggest.</p>
+    <div class="meta">
+      <span>December 2026</span><span class="dot"></span>
+      <span>11 min read</span><span class="dot"></span>
+      <span>Costs are modelled, not disclosed</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tocbar" aria-label="Sections">
+  <div class="wrap">
+    <a href="#three">01 Jackets</a>
+    <a href="#fiber">02 Fibre</a>
+    <a href="#ladder">03 Cost</a>
+    <a href="#premiums">04 Premiums</a>
+    <a href="#verdicts">05 Buyer</a>
+    <a href="#tag">06 Tag</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="prose">
+      <p>These are not the same jacket at three markups, and the differences are real. They still do not account for a fourteen-fold spread in price. I think the more useful question is which costs each price is actually recovering, and how much of the difference is a story the buyer is choosing to fund.</p>
+    </div>
+  </section>
+
+  <section class="section" id="three">
+    <div class="secno">01 — THE JACKETS</div>
+    <h2>Three jackets, three sets of claims</h2>
+
+    <div class="prose">
+      <p>The three differ in kind, not just degree: a blend with a synthetic lining, a double-face construction, and a fibre specification attached to a national supply chain. The cards give the specifics; the point is that each is selling a different kind of thing.</p>
+    </div>
+
+    <div class="cards">
+      <article class="jcard">
+        <div class="swatch q" aria-hidden="true"></div>
+        <div class="body">
+          <div class="brand">Quince</div>
+          <div class="name">Wool Cashmere Overshirt</div>
+          <div class="price">$175<small>Compare-at $428</small></div>
+          <dl>
+            <dt>Fibre</dt><dd>90% RWS wool, 10% cashmere</dd>
+            <dt>Build</dt><dd>Fully lined, 100% polyester twill; horn buttons</dd>
+            <dt>Made</dt><dd>Philippines</dd>
+            <dt>Channel</dt><dd>Direct-to-consumer, online only</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="jcard">
+        <div class="swatch t" aria-hidden="true"></div>
+        <div class="body">
+          <div class="brand">Theory</div>
+          <div class="name">Short Jacket in Double-Face Wool-Cashmere</div>
+          <div class="price">$695<small>Marked down to $459</small></div>
+          <dl>
+            <dt>Fibre</dt><dd>90% wool, 10% recycled cashmere</dd>
+            <dt>Build</dt><dd>Italian double-face, unlined, clean-finished seams</dd>
+            <dt>Made</dt><dd>Fabric Italy; garment Vietnam</dd>
+            <dt>Channel</dt><dd>300+ stores, wholesale, own site</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="jcard">
+        <div class="swatch e" aria-hidden="true"></div>
+        <div class="body">
+          <div class="brand">Eleventy</div>
+          <div class="name">14-Micron Wool Jacket</div>
+          <div class="price">$2,495<small>Full price</small></div>
+          <dl>
+            <dt>Fibre</dt><dd>100% wool, 14 micron</dd>
+            <dt>Build</dt><dd>Horn buttons, double-processed, finished interior</dd>
+            <dt>Made</dt><dd>Italy</dd>
+            <dt>Channel</dt><dd>Boutiques, shop-in-shops, own site</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <div class="prose">
+      <p>List prices as of early December 2026. I use Theory's $695 list price rather than its $459 sale price because a markdown changes who absorbs the margin, not what the jacket costs to make. Quince's $428 is the brand's own comparison figure, not an observed market price.</p>
+      <p class="sources">Product pages: <a href="https://www.quince.com/men/men-s-wool-cashmere-overshirt?color=melange-fossil-grey&amp;gender=men" target="_blank" rel="noopener">Quince</a> · <a href="https://www.theory.com/men/mens-outerwear/short-jacket-in-double-face-wool-cashmere/Q0871406_2II.html" target="_blank" rel="noopener">Theory</a> · <a href="https://www.eleventymilano.com/en-us/products/giubbino-lana-14-micron-3" target="_blank" rel="noopener">Eleventy</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="fiber">
+    <div class="secno">02 — THE FIBRE</div>
+    <h2>The fibre is the smallest line</h2>
+    <div class="prose">
+      <p>The fibre is the easiest input to price and the least explanatory. Wool is sold by the clean kilogram, and the price rises steeply as the fibre gets finer. The broad Eastern Market Indicator, which averages across microns, was around US$12.60 a kilogram in late 2026. Fourteen-micron merino — the fine end used for soft jackets — trades at roughly <strong>$40 a clean kilogram</strong>. In mid-2025 auction data, 12-micron wool averaged $119/kg, 13-micron about two-thirds of that, and 14-micron half again.</p>
+      <p>That premium is real. It is also small. A jacket of this kind uses roughly one to 1.3 kilograms of fibre, including cutting waste. At $40/kg, the wool in the Eleventy jacket is about <strong>$48</strong>. The Theory jacket, at 90/10 wool-cashmere with cashmere around $75–110/kg, comes to about <strong>$45</strong>. The Quince, slightly lighter, is about <strong>$40</strong>.</p>
+      <p>Put differently, the fibre is about 2% of the Eleventy's price, 6% of the Theory's, and 23% of the Quince's. The same $40 is sitting inside all three. <strong>The fibre is not what makes the jacket expensive.</strong></p>
+    </div>
+
+    <figure class="figure" style="margin:26px 0">
+      <div class="chart" style="margin:0">
+        <div class="chart-top">
+          <div>
+            <div class="chart-label">The fibre share</div>
+            <div class="chart-title">What the fibre alone costs, against the price</div>
+          </div>
+        </div>
+        <div class="ladder" id="fibre-chart" aria-label="Estimated fibre cost as a share of each jacket's price"></div>
+        <div class="legend"><span><i class="l1"></i>Estimated fibre</span><span><i class="l2"></i>Everything else</span></div>
+        <p class="chart-note">Fibre estimates: 1.0–1.3 kg per garment at $40/kg wool, $90/kg cashmere. Fabric, spinning and weaving are extra and appear in the next chart.</p>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <p>The scarcity is genuine. Australia's 2024–25 clip produced about 3,400 bales of 14-micron wool, and the 12-micron category was roughly 38 tonnes, close to the world's vicuña output. That supports a premium of roughly three times ordinary wool, not fourteen. The rest of the gap is created after the fibre leaves the farm.</p>
+    </div>
+  </section>
+
+  <section class="section" id="ladder">
+    <div class="secno">03 — THE LANDED COST</div>
+    <h2>What the garment costs to land</h2>
+    <div class="prose">
+      <p>To get from fibre to a finished garment, add cloth, labour, trims, freight and duty. I call the result landed cost, though it is narrower than a full cost accounting: it excludes the costs of designing, marketing and selling the jacket, and profit.</p>
+    </div>
+
+    <div class="chart">
+      <div class="chart-top">
+        <div>
+          <div class="chart-label">Interactive 01</div>
+          <div class="chart-title">Price, drawn to one scale</div>
+        </div>
+      </div>
+      <div class="ladder" id="price-ladder"></div>
+      <div class="axis" aria-hidden="true">
+        <div></div>
+        <div class="ticks"><span style="left:0">$0</span><span style="left:40.1%">$1,000</span><span style="left:80.2%">$2,000</span></div>
+      </div>
+      <div class="legend"><span><i class="l1"></i>Estimated landed cost</span><span><i class="l2"></i>Brand, channel and margin</span></div>
+      <p class="chart-note" id="ladder-note">The dark segment is the estimated landed cost; the remainder is brand, channel and margin.</p>
+    </div>
+
+    <div class="prose">
+      <p>On my estimates, the Eleventy lands at about <strong>$360</strong>, the Theory at <strong>$187</strong> and the Quince at <strong>$94</strong>. That is 14%, 27% and 54% of the retail price respectively. The multiples run the other way: roughly <strong>6.9×</strong>, <strong>3.7×</strong> and <strong>1.9×</strong>.</p>
+      <p>The pattern is consistent, and I think it is the central fact of this analysis: the higher the price, the smaller the share of it that is the garment. That is what a brand is — a set of costs and a promise that are paid for alongside the object.</p>
+      <p>The Theory jacket at its sale price of $459 is about 2.5× landed cost. A markdown does not make the jacket cheaper to produce; it means the brand and the retailer are dividing a smaller pool. The garment cost is stubborn in a way that the price is not.</p>
+    </div>
+  </section>
+
+  <section class="section" id="premiums">
+    <div class="secno">04 — THE PREMIUMS</div>
+    <h2>Three separable premiums</h2>
+    <div class="prose">
+      <p>Within landed cost, the three jackets diverge in ways the fibre price hides. Fabric is the largest line in all three, but it is a different fabric in each; labour is the second, and it varies by a factor of about six; and the rest is the story. Those three things can be bought separately, and only one of them is physical.</p>
+    </div>
+
+    <div class="chart">
+      <div class="chart-top">
+        <div>
+          <div class="chart-label">Interactive 02</div>
+          <div class="chart-title">The estimated cost stack, as a share of price</div>
+        </div>
+      </div>
+
+      <div class="cats" id="cats" role="group" aria-label="Highlight a cost category">
+        <button class="cat active" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="cat" type="button" data-cat="fabric" aria-pressed="false">Fabric</button>
+        <button class="cat" type="button" data-cat="labor" aria-pressed="false">Labour</button>
+        <button class="cat" type="button" data-cat="trims" aria-pressed="false">Trims &amp; freight</button>
+        <button class="cat" type="button" data-cat="rest" aria-pressed="false">Everything else</button>
+      </div>
+
+      <div id="stack-chart"></div>
+      <div class="legend">
+        <span><i style="background:var(--ochre)"></i>Fabric</span>
+        <span><i style="background:var(--rust)"></i>Labour</span>
+        <span><i style="background:var(--slate)"></i>Trims, duty, freight</span>
+        <span><i style="background:#e6dbc9;border:1px solid #d8c9b0"></i>Everything else</span>
+      </div>
+      <p class="cat-note" id="cat-note" aria-live="polite">The striped remainder is everything that is not the garment.</p>
+    </div>
+
+    <h3>The material premium</h3>
+    <div class="prose">
+      <p>Fourteen-micron wool is softer, drapes better and pricks less than the 18–20 micron wool in an ordinary jacket. A 90/10 wool-cashmere blend is a wool jacket with a cashmere accent, not a cashmere jacket; the 10% changes the hand, not the animal. Italian double-face is a genuine construction upgrade: two cloths, clean seams, no lining. The material premium is real, and in dollar terms it is the smallest of the three.</p>
+    </div>
+
+    <h3>The labour premium</h3>
+    <div class="prose">
+      <p>Eleventy makes the garment in Italy and says even the pins are Italian. Theory makes the cloth in Italy and the garment in Vietnam; Quince makes the garment in the Philippines. All three are legitimate, but they are not the same claim. "Made in Italy" on a garment means Italian cut-and-sew; "Italian fabric" means the cloth crossed a border before it was cut. The gap between those two sentences is most of the labour line, and Italian cut-make-trim for a jacket starts around €80 before hand-finishing.</p>
+    </div>
+
+    <h3>The story premium</h3>
+    <div class="prose">
+      <p>Trims and freight are small in all three. The residual is where the story lives: design and sampling, photography and advertising, store rent and staff, wholesale showrooms, payment fees, free returns, unsold stock and markdowns. Quince's 365-day return policy is a real cost; Theory's 300-plus stores are a real cost; Eleventy's boutiques and its made-in-Italy positioning are real costs. What remains after all of that is profit, and it is smaller than the line itself.</p>
+      <p>Eleventy was founded in Milan in 2007, sells what it calls smart luxury, works with 93 Italian artisans and mills, and is majority-owned by a fashion holding company. Theory was founded in New York in 1997 and has been part of Fast Retailing, the Uniqlo parent, since 2009. Quince was founded in 2018, sells factory-direct, and was valued at $10.1 billion in 2026. Each of those facts costs money to maintain, and each changes what the same $40 of wool can be sold for.</p>
+    </div>
+  </section>
+
+  <section class="section" id="verdicts">
+    <div class="secno">05 — WHAT THE BUYER PAYS FOR</div>
+    <h2>What each buyer is paying for</h2>
+
+    <div class="prose">
+      <p>I want to be careful here, because it is easy to slide from describing a price to moralising about it. A high price is not proof of extraction, and a low price is not proof of a bargain. The useful exercise is to say plainly what each buyer is purchasing.</p>
+    </div>
+
+    <div class="verdict">
+      <div class="who">Quince<span>$175 · ~$94 landed</span></div>
+      <p>The Quince buyer is paying for a competent 90/10 overshirt, a polyester lining, and the machinery of direct-to-consumer retail: advertising, free shipping, 365-day returns, payment fees and a thin margin. They are not paying for Italian labour, a designer name or scarcity. The $428 figure is best read as a reference price, not as evidence of a $253 saving.</p>
+    </div>
+
+    <div class="verdict">
+      <div class="who">Theory<span>$695 · ~$187 landed</span></div>
+      <p>The Theory buyer is paying for Italian double-face cloth, a reliable fit, and a global brand with more than 300 stores and a wholesale network. The sewing is Vietnamese, which I do not think is a defect; it is simply not what the price is buying. What the price buys is the cloth and the brand's consistency. At $459, the markdown comes out of the brand's side rather than the factory's.</p>
+    </div>
+
+    <div class="verdict">
+      <div class="who">Eleventy<span>$2,495 · ~$360 landed</span></div>
+      <p>The Eleventy buyer is paying for genuinely fine wool, Italian labour, small-batch production, finished interior seams and a boutique experience. They are also paying for the business around the garment: the Milan headquarters, the artisan supply chain, the shop-in-shops, the positioning, and the margin that allows those things to continue. I do not think it is accurate to call that remainder pure marketing, but most of it is the business model rather than the jacket, and the buyer should know that.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tag">
+    <div class="secno">06 — READING THE TAG</div>
+    <h2>How to read a wool jacket's price</h2>
+    <div class="prose">
+      <p>A price can be taken apart, and there are five questions worth asking. If I were advising a buyer, I would start with these.</p>
+    </div>
+
+    <ul class="checks">
+      <li><b>What is the blend, exactly?</b> "Wool-cashmere" usually means 90/10 — a wool jacket with a softer hand, not a cashmere one.</li>
+      <li><b>Where was the cloth made, and where was the garment made?</b> "Italian fabric, made in Vietnam" and "made in Italy" are different claims with different labour costs.</li>
+      <li><b>What is the construction?</b> A polyester lining is cheaper; an unlined double-face garment costs more to finish. Neither is automatically better, but they explain price.</li>
+      <li><b>What is the micron number doing?</b> It is a real specification, a real cost, and a useful story. Ask about fabric weight and construction too.</li>
+      <li><b>What would I pay at full price, today?</b> Compare-at prices are marketing; the only number that matters is the one you would actually pay.</li>
+    </ul>
+
+    <div class="prose">
+      <p>Those questions will not tell you which jacket to buy. They will tell you which premium you are choosing.</p>
+    </div>
+
+    <div class="method">
+      <p><b>How these numbers were built.</b> I used Australian auction data for wool and cashmere, assumed 1.0–1.3 kg of fibre and 1.6–1.9 running metres per garment, and applied published Italian CMT benchmarks and typical Vietnamese and Philippine rates. Freight and duty are estimated at 5–15% of the garment cost.</p>
+      <p>Brands do not publish cost sheets, so these are ranges, not disclosures. I would treat the splits as an argument about orders of magnitude, not as audited accounts.</p>
+      <p>Fibre prices: <a href="https://wool.com/market-intelligence/weekly-price-reports/" target="_blank" rel="noopener">AWEX / Australian Wool Innovation</a> and <a href="https://mecardo.com.au/ultrafine-merino-australian-volumes-and-price/" target="_blank" rel="noopener">Mecardo</a>. CMT benchmarks: <a href="https://luxlab.it/en/cut-and-sew-clothing-manufacturer-italy.html" target="_blank" rel="noopener">LUX LAB</a>. Cashmere: <a href="https://erdosdx.com/en/blog/cashmere-market-report-2026" target="_blank" rel="noopener">2026 cashmere market report</a>.</p>
+    </div>
+
+    <div class="prose">
+      <p>A jacket's price is a bundle of material, labour, channel and story. <strong>The useful thing is to know which part of that bundle you are paying for.</strong></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="sitefoot">
+    Prices and product details checked December 2026 at the linked product pages. Cost estimates are modelled from fibre auctions, CMT benchmarks and typical apparel margins; they are not brand disclosures. Set in Josefin Sans and a system serif.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var jackets = [
+    { id:"eleventy", name:"Eleventy", price:2495, fabric:155, labor:150, trims:55, fibre:48 },
+    { id:"theory",   name:"Theory",   price:695,  fabric:115, labor:38,  trims:34, fibre:45 },
+    { id:"quince",   name:"Quince",   price:175,  fabric:46,  labor:24,  trims:24, fibre:40 }
+  ];
+  jackets.forEach(function(j){
+    j.cost = j.fabric + j.labor + j.trims;
+    j.rest = j.price - j.cost;
+  });
+  var maxPrice = 2495;
+
+  function money(n){ return "$" + n.toLocaleString("en-US"); }
+  function pct(n, d){ return (n / d * 100).toFixed(1) + "%"; }
+
+  /* progress + nav */
+  var bar = $("#progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  var links = $$(".tocbar a");
+  var secs = [];
+  links.forEach(function(a){
+    var t = $(a.getAttribute("href"));
+    if (t) secs.push({ a:a, t:t });
+  });
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.remove("active"); });
+        for (var i = 0; i < secs.length; i++){
+          if (secs[i].t === e.target){ secs[i].a.classList.add("active"); break; }
+        }
+      });
+    }, { rootMargin:"-45% 0px -50% 0px" });
+    secs.forEach(function(s){ io.observe(s.t); });
+  }
+
+  /* fibre chart: fibre vs price, absolute scale */
+  (function fibreChart(){
+    var host = $("#fibre-chart");
+    jackets.forEach(function(j){
+      var row = document.createElement("div"); row.className = "lrow";
+      var meta = document.createElement("div"); meta.className = "lmeta";
+      var b = document.createElement("b"); b.textContent = j.name;
+      var s = document.createElement("span"); s.textContent = money(j.fibre) + " fibre";
+      meta.appendChild(b); meta.appendChild(s);
+
+      var track = document.createElement("div"); track.className = "ltrack";
+      var barEl = document.createElement("div"); barEl.className = "lbar";
+      barEl.style.width = "100%";
+      barEl.title = j.name + ": " + money(j.fibre) + " fibre in a " + money(j.price) + " jacket (" + pct(j.fibre, j.price) + ")";
+      var cost = document.createElement("i"); cost.className = "lcost";
+      cost.style.width = "0%";
+      barEl.appendChild(cost);
+      track.appendChild(barEl);
+
+      row.appendChild(meta); row.appendChild(track);
+      host.appendChild(row);
+
+      cost.style.width = (j.fibre / j.price * 100) + "%";
+    });
+  })();
+
+  /* price ladder: whole garment cost vs price */
+  (function priceLadder(){
+    var host = $("#price-ladder");
+    jackets.forEach(function(j){
+      var row = document.createElement("div"); row.className = "lrow";
+      var meta = document.createElement("div"); meta.className = "lmeta";
+      var b = document.createElement("b"); b.textContent = j.name;
+      var s = document.createElement("span"); s.textContent = money(j.price);
+      meta.appendChild(b); meta.appendChild(s);
+
+      var track = document.createElement("div"); track.className = "ltrack";
+      var barEl = document.createElement("div"); barEl.className = "lbar";
+      barEl.style.width = "0%";
+      var cost = document.createElement("i"); cost.className = "lcost";
+      cost.style.width = (j.cost / j.price * 100) + "%";
+      barEl.appendChild(cost);
+      track.appendChild(barEl);
+      barEl.title = j.name + ": " + money(j.price) + " price, about " + money(j.cost) + " landed (" + pct(j.cost, j.price) + ")";
+
+      row.appendChild(meta); row.appendChild(track);
+      host.appendChild(row);
+
+      barEl.style.width = (j.price / maxPrice * 100) + "%";
+    });
+  })();
+
+  /* composition chart */
+  var cats = [
+    { key:"fabric", label:"Fabric" },
+    { key:"labor", label:"Labour" },
+    { key:"trims", label:"Trims, duty and freight" },
+    { key:"rest", label:"Everything else" }
+  ];
+  var host = $("#stack-chart");
+  var note = $("#cat-note");
+  var current = "all";
+
+  function noteFor(cat){
+    if (cat === "all"){
+      return "The striped remainder is everything that is not the garment.";
+    }
+    var label = cats.filter(function(c){ return c.key === cat; })[0].label;
+    var parts = jackets.map(function(j){
+      return "<b>" + j.name + "</b> " + money(j[cat]) + " (" + pct(j[cat], j.price) + ")";
+    });
+    return label + ": " + parts.join(" · ") + ".";
+  }
+
+  jackets.forEach(function(j){
+    var row = document.createElement("div"); row.className = "crow";
+    var meta = document.createElement("div"); meta.className = "cmeta";
+    var b = document.createElement("b"); b.textContent = j.name;
+    var s = document.createElement("span"); s.textContent = money(j.price);
+    meta.appendChild(b); meta.appendChild(s);
+
+    var cbar = document.createElement("div"); cbar.className = "cbar";
+    cats.forEach(function(c){
+      var seg = document.createElement("button");
+      seg.type = "button";
+      seg.className = "seg " + c.key;
+      seg.style.flex = j[c.key] + " 1 0%";
+      seg.setAttribute("data-cat", c.key);
+      seg.setAttribute("data-name", j.name);
+      seg.setAttribute("aria-label", j.name + " " + c.label + ": " + money(j[c.key]) + ", " + pct(j[c.key], j.price));
+      var p = j[c.key] / j.price * 100;
+      if (p >= 9){
+        var sp = document.createElement("span");
+        sp.textContent = Math.round(p) + "%";
+        seg.appendChild(sp);
+      }
+      seg.addEventListener("click", function(){
+        setCat(c.key);
+      });
+      cbar.appendChild(seg);
+    });
+
+    row.appendChild(meta); row.appendChild(cbar);
+    host.appendChild(row);
+  });
+
+  function setCat(cat){
+    current = cat;
+    $$(".cat").forEach(function(b){
+      var on = b.getAttribute("data-cat") === cat;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $$(".seg").forEach(function(seg){
+      seg.classList.toggle("dim", cat !== "all" && seg.getAttribute("data-cat") !== cat);
+    });
+    note.innerHTML = noteFor(cat);
+  }
+
+  $$(".cat").forEach(function(b){
+    b.addEventListener("click", function(){ setCat(b.getAttribute("data-cat")); });
+  });
+
+  setCat("all");
+})();
+</script>
+</body>
+</html>

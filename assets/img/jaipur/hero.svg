@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Illustrated overhead view of a Jaipur game: a fan of six illustrated goods cards, brass token piles, three carved camels, and a card deck on a warm wooden table.">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d4a31"/>
+      <stop offset="0.45" stop-color="#8c6042"/>
+      <stop offset="1" stop-color="#563a26"/>
+    </linearGradient>
+    <radialGradient id="light" cx="48%" cy="32%" r="78%">
+      <stop offset="0" stop-color="#fff4dc" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#f2d7ae" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#1a0e07" stop-opacity="0.42"/>
+    </radialGradient>
+    <linearGradient id="linen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5ead4"/>
+      <stop offset="1" stop-color="#e7d6b8"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#f3d27a"/>
+      <stop offset="0.45" stop-color="#c99a3e"/>
+      <stop offset="1" stop-color="#8a6422"/>
+    </linearGradient>
+    <linearGradient id="brassDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b38232"/>
+      <stop offset="1" stop-color="#6e4d18"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c94a55"/>
+      <stop offset="1" stop-color="#8f2834"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8b84a"/>
+      <stop offset="1" stop-color="#b57d18"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fb3c9"/>
+      <stop offset="1" stop-color="#456d86"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b6bc0"/>
+      <stop offset="1" stop-color="#5d367e"/>
+    </linearGradient>
+    <linearGradient id="spice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fa878"/>
+      <stop offset="1" stop-color="#35643e"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b07a4e"/>
+      <stop offset="1" stop-color="#6d4124"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#245f5c"/>
+      <stop offset="1" stop-color="#123a3a"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#1a0d05" flood-opacity="0.42"/>
+    </filter>
+    <filter id="softSmall" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#1a0d05" flood-opacity="0.38"/>
+    </filter>
+    <pattern id="grain" width="220" height="90" patternUnits="userSpaceOnUse">
+      <path d="M0 18 C55 10, 120 24, 220 14" fill="none" stroke="#2d1a0e" stroke-width="1.4" opacity="0.25"/>
+      <path d="M0 52 C60 44, 140 60, 220 48" fill="none" stroke="#2d1a0e" stroke-width="1.1" opacity="0.18"/>
+      <path d="M0 78 C70 70, 150 84, 220 76" fill="none" stroke="#f6dfc0" stroke-width="1" opacity="0.12"/>
+    </pattern>
+    <g id="card-face">
+      <rect x="-65" y="-90" width="130" height="180" rx="10" fill="#fbf3df" stroke="#2c241c" stroke-width="2"/>
+      <rect x="-55" y="-80" width="110" height="160" rx="6" fill="none" stroke="#d8c7a6" stroke-width="1.5"/>
+      <circle cx="0" cy="-67" r="5" fill="none" stroke="#2c241c" stroke-width="1" opacity="0.25"/>
+    </g>
+    <g id="camel">
+      <ellipse cx="0" cy="47" rx="52" ry="8" fill="#26150a" opacity="0.28"/>
+      <ellipse cx="0" cy="0" rx="42" ry="20" fill="#7b4a2b"/>
+      <ellipse cx="-8" cy="-16" rx="21" ry="18" fill="#7b4a2b"/>
+      <path d="M27 -12 C38 -18 40 -36 49 -40 L57 -33 C49 -27 47 -10 38 -2 Z" fill="#7b4a2b"/>
+      <ellipse cx="57" cy="-41" rx="11" ry="7" fill="#7b4a2b"/>
+      <path d="M65 -43 L77 -39" stroke="#7b4a2b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-26 -28 L11 -28 L15 -9 L-30 -9 Z" fill="#a83945" opacity="0.92"/>
+      <path d="M-27 -22 L13 -22" stroke="#e7c56a" stroke-width="2.2" opacity="0.9"/>
+      <rect x="-30" y="11" width="7" height="36" rx="3" fill="#693b20"/>
+      <rect x="-10" y="13" width="7" height="34" rx="3" fill="#693b20"/>
+      <rect x="12" y="11" width="7" height="36" rx="3" fill="#693b20"/>
+      <rect x="28" y="9" width="7" height="38" rx="3" fill="#693b20"/>
+      <path d="M-42 -5 C-51 0 -53 9 -48 16" stroke="#693b20" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M49 -35 C54 -39 60 -38 62 -34" stroke="#5b331a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="-43" r="1.6" fill="#2b170b"/>
+    </g>
+    <g id="coin">
+      <circle cx="0" cy="0" r="22" fill="url(#brassDark)"/>
+      <circle cx="0" cy="-1.5" r="22" fill="url(#brass)"/>
+      <circle cx="0" cy="-1.5" r="16.5" fill="none" stroke="#7d5a1d" stroke-width="1.2" opacity="0.8"/>
+      <circle cx="0" cy="-1.5" r="13" fill="none" stroke="#f7e4a4" stroke-width="0.8" opacity="0.55"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#wood)"/>
+  <rect width="1200" height="675" fill="url(#grain)"/>
+  <rect x="110" y="104" width="980" height="480" rx="34" fill="url(#linen)" opacity="0.13"/>
+  <rect x="110" y="104" width="980" height="480" rx="34" fill="none" stroke="#f6e8ce" stroke-width="1" opacity="0.12"/>
+
+  <!-- goods cards, fanned -->
+  <g filter="url(#soft)">
+    <g transform="translate(238 196) rotate(-10)">
+      <use href="#card-face"/>
+      <rect x="-55" y="-80" width="110" height="27" rx="6" fill="url(#red)"/>
+      <rect x="-55" y="-80" width="110" height="160" rx="6" fill="none" stroke="url(#red)" stroke-width="2.6"/>
+      <path d="M0 -40 L29 2 L0 44 L-29 2 Z" fill="#f8e3d2" stroke="#8f2834" stroke-width="3"/>
+      <path d="M0 -22 L14 2 L0 26 L-14 2 Z" fill="none" stroke="#c94a55" stroke-width="2"/>
+      <path d="M0 -40 L0 44 M-29 2 L29 2" stroke="#c94a55" stroke-width="1.4" opacity="0.7"/>
+      <circle cx="-22" cy="65" r="3.2" fill="#b23a48"/>
+      <circle cx="0" cy="65" r="3.2" fill="#b23a48"/>
+      <circle cx="22" cy="65" r="3.2" fill="#b23a48"/>
+    </g>
+    <g transform="translate(365 178) rotate(-6)">
+      <use href="#card-face"/>
+      <rect x="-55" y="-80" width="110" height="27" rx="6" fill="url(#gold)"/>
+      <rect x="-55" y="-80" width="110" height="160" rx="6" fill="none" stroke="url(#gold)" stroke-width="2.6"/>
+      <rect x="-31" y="-30" width="62" height="15" rx="4" fill="#f6d77e" stroke="#a06d13" stroke-width="2"/>
+      <rect x="-25" y="-8" width="50" height="15" rx="4" fill="#f0c65a" stroke="#a06d13" stroke-width="2"/>
+      <rect x="-31" y="14" width="62" height="15" rx="4" fill="#f6d77e" stroke="#a06d13" stroke-width="2"/>
+      <circle cx="-22" cy="65" r="3.2" fill="#b57d18"/>
+      <circle cx="0" cy="65" r="3.2" fill="#b57d18"/>
+      <circle cx="22" cy="65" r="3.2" fill="#b57d18"/>
+    </g>
+    <g transform="translate(497 169) rotate(-2)">
+      <use href="#card-face"/>
+      <rect x="-55" y="-80" width="110" height="27" rx="6" fill="url(#silver)"/>
+      <rect x="-55" y="-80" width="110" height="160" rx="6" fill="none" stroke="url(#silver)" stroke-width="2.6"/>
+      <circle cx="0" cy="6" r="31" fill="#dce9f0" stroke="#456d86" stroke-width="2.5"/>
+      <circle cx="-8" cy="6" r="24" fill="#456d86"/>
+      <circle cx="2" cy="2" r="23" fill="#dce9f0"/>
+      <circle cx="-22" cy="65" r="3.2" fill="#456d86"/>
+      <circle cx="0" cy="65" r="3.2" fill="#456d86"/>
+      <circle cx="22" cy="65" r="3.2" fill="#456d86"/>
+    </g>
+    <g transform="translate(629 169) rotate(2)">
+      <use href="#card-face"/>
+      <rect x="-55" y="-80" width="110" height="27" rx="6" fill="url(#cloth)"/>
+      <rect x="-55" y="-80" width="110" height="160" rx="6" fill="none" stroke="url(#cloth)" stroke-width="2.6"/>
+      <path d="M-35 -22 C-12 -40 8 -6 35 -24" fill="none" stroke="#8b57b0" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-35 3 C-12 -15 8 19 35 1" fill="none" stroke="#6d4090" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-35 28 C-12 10 8 44 35 26" fill="none" stroke="#9b6bc0" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="-22" cy="65" r="3.2" fill="#5d367e"/>
+      <circle cx="0" cy="65" r="3.2" fill="#5d367e"/>
+      <circle cx="22" cy="65" r="3.2" fill="#5d367e"/>
+    </g>
+    <g transform="translate(761 178) rotate(6)">
+      <use href="#card-face"/>
+      <rect x="-55" y="-80" width="110" height="27" rx="6" fill="url(#spice)"/>
+      <rect x="-55" y="-80" width="110" height="160" rx="6" fill="none" stroke="url(#spice)" stroke-width="2.6"/>
+      <path d="M-33 4 Q0 44 33 4 Z" fill="#4f8a5b" stroke="#2f5737" stroke-width="2.4"/>
+      <path d="M-23 4 Q0 26 23 4" fill="none" stroke="#a8cfae" stroke-width="2"/>
+      <circle cx="-16" cy="-14" r="4.2" fill="#d08b3b"/>
+      <circle cx="0" cy="-20" r="4.8" fill="#b4453a"/>
+      <circle cx="17" cy="-12" r="4.2" fill="#e0b34d"/>
+      <circle cx="-6" cy="-8" r="3.6" fill="#6fa878"/>
+      <circle cx="9" cy="-6" r="3.6" fill="#c96b3f"/>
+      <circle cx="-22" cy="65" r="3.2" fill="#35643e"/>
+      <circle cx="0" cy="65" r="3.2" fill="#35643e"/>
+      <circle cx="22" cy="65" r="3.2" fill="#35643e"/>
+    </g>
+    <g transform="translate(893 196) rotate(10)">
+      <use href="#card-face"/>
+      <rect x="-55" y="-80" width="110" height="27" rx="6" fill="url(#leather)"/>
+      <rect x="-55" y="-80" width="110" height="160" rx="6" fill="none" stroke="url(#leather)" stroke-width="2.6"/>
+      <rect x="-34" y="-26" width="68" height="58" rx="16" fill="#9b6438" stroke="#5d351c" stroke-width="2.4"/>
+      <path d="M-20 -26 C-12 -8 -8 14 -14 32" fill="none" stroke="#5d351c" stroke-width="2" opacity="0.55"/>
+      <path d="M0 -26 C8 -6 6 16 0 32" fill="none" stroke="#5d351c" stroke-width="2" opacity="0.55"/>
+      <path d="M18 -26 C24 -8 22 14 16 32" fill="none" stroke="#5d351c" stroke-width="2" opacity="0.55"/>
+      <circle cx="-22" cy="65" r="3.2" fill="#6d4124"/>
+      <circle cx="0" cy="65" r="3.2" fill="#6d4124"/>
+      <circle cx="22" cy="65" r="3.2" fill="#6d4124"/>
+    </g>
+  </g>
+
+  <!-- token piles, left -->
+  <g filter="url(#softSmall)">
+    <g transform="translate(212 505)">
+      <use href="#coin"/><use href="#coin" y="-4"/><use href="#coin" y="-8"/><use href="#coin" y="-12"/><use href="#coin" y="-16"/>
+      <text x="0" y="3" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#4d340c">7</text>
+    </g>
+    <g transform="translate(286 528)">
+      <use href="#coin"/><use href="#coin" y="-4"/><use href="#coin" y="-8"/><use href="#coin" y="-12"/>
+      <text x="0" y="3" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#4d340c">5</text>
+    </g>
+    <g transform="translate(352 505)">
+      <use href="#coin"/><use href="#coin" y="-4"/><use href="#coin" y="-8"/><use href="#coin" y="-12"/><use href="#coin" y="-16"/><use href="#coin" y="-20"/>
+      <text x="0" y="3" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#4d340c">3</text>
+    </g>
+  </g>
+
+  <!-- camels -->
+  <g filter="url(#softSmall)">
+    <g transform="translate(480 502) scale(0.92)"><use href="#camel"/></g>
+    <g transform="translate(610 528) scale(1.02)"><use href="#camel"/></g>
+    <g transform="translate(735 505) scale(0.86)"><use href="#camel"/></g>
+  </g>
+
+  <!-- token piles, right -->
+  <g filter="url(#softSmall)">
+    <g transform="translate(852 520)">
+      <use href="#coin"/><use href="#coin" y="-4"/><use href="#coin" y="-8"/><use href="#coin" y="-12"/><use href="#coin" y="-16"/>
+      <text x="0" y="3" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#4d340c">6</text>
+    </g>
+    <g transform="translate(920 502)">
+      <use href="#coin"/><use href="#coin" y="-4"/><use href="#coin" y="-8"/><use href="#coin" y="-12"/>
+      <text x="0" y="3" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#4d340c">4</text>
+    </g>
+  </g>
+
+  <!-- face-down deck -->
+  <g filter="url(#soft)">
+    <g transform="translate(1032 372) rotate(8)">
+      <rect x="-65" y="-90" width="130" height="180" rx="10" fill="#0e2b2b" opacity="0.55"/>
+      <rect x="-65" y="-96" width="130" height="180" rx="10" fill="#174746" stroke="#d8b35c" stroke-width="2"/>
+      <rect x="-55" y="-86" width="110" height="160" rx="7" fill="none" stroke="#d8b35c" stroke-width="1.4" opacity="0.8"/>
+      <path d="M0 -58 L32 -20 L0 18 L-32 -20 Z" fill="none" stroke="#e3c477" stroke-width="2"/>
+      <path d="M0 -38 L18 -20 L0 -2 L-18 -20 Z" fill="#d8b35c" opacity="0.55"/>
+      <path d="M-44 44 L44 44" stroke="#d8b35c" stroke-width="1.2" opacity="0.55"/>
+      <path d="M-44 52 L44 52" stroke="#d8b35c" stroke-width="1.2" opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- loose card near deck -->
+  <g filter="url(#softSmall)" transform="translate(1078 512) rotate(-12)">
+    <rect x="-40" y="-56" width="80" height="112" rx="7" fill="#fbf3df" stroke="#2c241c" stroke-width="1.5"/>
+    <rect x="-33" y="-49" width="66" height="24" rx="4" fill="#b23a48"/>
+    <path d="M0 -12 L14 4 L0 20 L-14 4 Z" fill="none" stroke="#b23a48" stroke-width="2"/>
+  </g>
+
+  <!-- brass camel token -->
+  <g filter="url(#softSmall)" transform="translate(600 610)">
+    <circle r="30" fill="url(#brassDark)"/>
+    <circle r="30" cy="-2" fill="url(#brass)"/>
+    <circle r="23" cy="-2" fill="none" stroke="#7d5a1d" stroke-width="1.2"/>
+    <g transform="translate(0 -2) scale(0.34)">
+      <use href="#camel"/>
+    </g>
+  </g>
+
+  <rect width="1200" height="675" fill="url(#light)"/>
+</svg>

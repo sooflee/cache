@@ -5,7 +5,7 @@ A static, self-contained archive of the blog formerly at **cache.bwang.io**
 maintained; every post is preserved here read-only.
 
 Each page carries a banner noting the blog is archived. The homepage
-(`index.html`) lists all 12 posts in reverse-chronological order.
+(`index.html`) lists all 11 posts in reverse-chronological order.
 
 > The Write.as blog is the archived part. The reading articles, the standalone
 > apps and the private feed are still added to.
@@ -32,7 +32,7 @@ index.html             cache feed (the homepage)
 reading.html           reading feed
 standalone.html        standalone-apps feed
 private.html           private feed — passphrase-gated, see below
-cache/<slug>/          one blog post per directory (12 total)
+cache/<slug>/          one blog post per directory (11 total)
 reading/<slug>/        mirrored reading articles (keep their own styling)
 private/<slug>/        private posts, encrypted at build time
 404.html               not-found page; also forwards the pre-move post URLs
@@ -130,8 +130,9 @@ The **standalone** tab holds the interactive apps, which can't be frozen into a
 static archive (live backends, dynamic data), so they're **external links** to
 their running versions rather than mirrored pages — defined in
 `EXTERNAL_STANDALONE` in `build.py`, opened in a new tab with a `↗` cue:
-Energy Trading Primer, Trading Signals, Stock Picker, Arbitrage Finder, Medical
-RAG. No pages are built for them.
+Preflop Trainer, Homedle, Decision Poker, I Play Roulette to Pay Rent, The
+Billowkin, Blackjack Trainer, Pokemon Thuglife, Energy Trading Primer, Medical
+RAG, Arbitrage Finder, Stock Picker. No pages are built for them.
 
 Two data-driven dashboards remain in the **reading** tab (poker-pros, ncaa) that
 `fetch()` local JSON — they render over http(s) but not from a `file://`

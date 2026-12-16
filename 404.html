@@ -7,7 +7,7 @@
    Posts used to live at /<slug>.html. Those paths no longer exist, so Pages
    serves this page for them; map the known ones to their new home. */
 (function () {
-	var moved = ["api-in-rust","book-reviews","cicd-on-gcp","ecom-experiments","growing-peppers","nomad-and-waypoint","practical-poker","some-projects","token-playbook","trading-automation","wasted-time","why-crypto"];
+	var moved = ["api-in-rust","book-reviews","cicd-on-gcp","ecom-experiments","growing-peppers","nomad-and-waypoint","practical-poker","some-projects","trading-automation","wasted-time","why-crypto"];
 	var m = location.pathname.match(/^\/([A-Za-z0-9_-]+)\.html$/);
 	if (!m || moved.indexOf(m[1]) === -1) return;
 	location.replace("/cache/" + m[1] + "/index.html" + location.search + location.hash);

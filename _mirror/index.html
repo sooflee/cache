@@ -84,44 +84,7 @@ body#subpage #wrapper article {
 			
 
 			
-<article id="post-98uqyr8rka7pco9u" class="norm h-entry" itemscope itemtype="http://schema.org/BlogPosting">
-	
-	<h2 class="post-title" itemprop="name" class="p-name"><a href="https://cache.bwang.io/token-playbook" itemprop="url" class="u-url">token playbook</a>
-		
-	</h2>
-	
-	<time class="dt-published" datetime="2026-06-01T02:48:23Z" pubdate itemprop="datePublished" content="2026-06-01 02:48:23 &#43;0000 UTC">June 1, 2026</time>
-
-
-<div lang="en" dir="auto" class="book e-content"><p>A simple tokenmaxxing playbook. Briefly talk about how to increase token throughput (queues, fan-out, more context, loops) to generate high quality work (repetition, verification, evals).</p>
-
-<p><strong>Closing the software loop</strong></p>
-<ul><li>PR review agents, PR generation agent (review error logs, confirm error, reproducing error</li>
-<li>Issue triage agents (labeling, adding context to PRs), documentation agents (review code diffs to update knowledge), security/audit agents</li>
-<li>Test writing agents, refactor/migration, Q&amp;A agents, monitoring/incident/cause grouping agents, dependency audit agents, etc.</li></ul>
-
-<p><strong>Patterns</strong></p>
-<ul><li>Humans gate where being wrong is expensive</li>
-<li>Tokenmaxxing = context size x pass count x call count x frequency x io type (pdf, datasheet, diagram, text, etc.)</li>
-<li>Add context, world expansion, generate more things</li>
-<li>Multiple passes: spawn independent agent passes on the same problem, verify passes, solve same problem multiple times (fixes confidently wrong outputs, stress test pros and cons)</li>
-<li>Spawn many agents to create queues to drain them (multiple step research, crawlers, testing many ideas)</li>
-<li>Synthetic data generation: training examples, test cases, etc.</li>
-<li>Loops to revise (generate, critique, revise loop)</li>
-<li>Map-reduce over large inputs</li>
-<li>Throughput stoppers workarounds (e.g. rate limits, human intervention)</li></ul>
-
-<p><strong>Tooling</strong></p>
-<ul><li>MCPs (access layer like github, CI, sentry, etc.), Claude Code, Agent SDKs</li>
-<li>Schedule (cron), Loop (watch)</li>
-<li>Skills (how to do things; pr-review, pr-generation, etc.); use evals on skills (positive and negative cases) for consistent results</li>
-<li>skill-creator + eval-viewer to scaffold skills and review results</li></ul>
-
-<p><strong>Guardrails</strong></p>
-<ul><li>Eval set for each agent/skill (set expectations on correctness)</li>
-<li>Measure output delta with different agents and skills or without (choose best one)</li>
-<li>Check output / usage; check token usage and downstream metrics</li></ul>
-</div></article><article id="post-bvscz04gwd3uhhqz" class="norm h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+<article id="post-bvscz04gwd3uhhqz" class="norm h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 	
 	<h2 class="post-title" itemprop="name" class="p-name"><a href="https://cache.bwang.io/some-projects" itemprop="url" class="u-url">some projects</a>
 		
