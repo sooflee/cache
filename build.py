@@ -419,6 +419,15 @@ STANDALONE = []
 # (target, label, local). Targets for local apps are repo-root-relative dirs.
 STANDALONE_APPS = [
 	("tacos/", "Taco Tuesday Atlas", True),
+	("whismur/", "Tone Skill Builder", True),
+	("https://www.bwang.io/energy/", "Energy Trading Primer", False),
+	("https://chansey.bwang.io", "Medical RAG", False),
+	("https://arbitrage.bwang.io", "Arbitrage Finder", False),
+	("https://stonks.bwang.io/", "Stock Picker", False),
+]
+# Games get their own section below the apps in the standalone feed, ordered
+# newest edit first like everything else. Same (target, label, local) shape.
+STANDALONE_GAMES = [
 	("https://preflop1326.pages.dev", "Preflop Trainer", False),
 	("https://homedle.pages.dev", "Homedle", False),
 	("https://pokerdraft.onrender.com", "Decision Poker", False),
@@ -426,15 +435,12 @@ STANDALONE_APPS = [
 	("https://532b.pages.dev", "The Billowkin", False),
 	("https://www.bwang.io/blackjack/", "Blackjack Trainer", False),
 	("https://502b.pages.dev", "Pokemon Thuglife", False),
-	("whismur/", "Tone Skill Builder", True),
-	("https://www.bwang.io/energy/", "Energy Trading Primer", False),
-	("https://chansey.bwang.io", "Medical RAG", False),
-	("https://arbitrage.bwang.io", "Arbitrage Finder", False),
-	("https://stonks.bwang.io/", "Stock Picker", False),
 ]
 # Kept as a derived view: sitemap + build stats only care about the local ones.
 LOCAL_STANDALONE = [(t, l) for t, l, local in STANDALONE_APPS if local]
-EXTERNAL_STANDALONE = [(t, l) for t, l, local in STANDALONE_APPS if not local]
+EXTERNAL_STANDALONE = [
+	(t, l) for t, l, local in STANDALONE_APPS + STANDALONE_GAMES if not local
+]
 # Every reading article now shares the cache narrow column for a consistent
 # format. The standalone apps keep their own full-bleed layout.
 NARROW_SLUGS = {page for slug, _cn, _label in READING for page in page_slugs(slug)}
@@ -602,6 +608,10 @@ def tray_html(context, active_slug=None):
 		item(local_href(target), label, None) if local
 		else external_anchor(target, label, "item ext")
 		for target, label, local in STANDALONE_APPS
+	) + "".join(
+		item(local_href(target), label, None) if local
+		else external_anchor(target, label, "item ext")
+		for target, label, local in STANDALONE_GAMES
 	)
 	private_items = f'<a class="item locked" href="{private_href}">unlock private posts</a>'
 	return (
@@ -1135,16 +1145,23 @@ def build_index():
 		'</article>'
 		for target, label in READING_LINKS
 	] + article_rows(READING_ORDERED)
-	standalone_rows = article_rows(STANDALONE) + [
-		'<article class="norm h-entry">\n'
-		+ (
-			f'\t<h2 class="post-title"><a href="{target}">{html.escape(label)}</a></h2>\n'
-			if local
-			else f'\t<h2 class="post-title">{external_anchor(target, label, "ext")}</h2>\n'
-		)
-		+ '</article>'
-		for target, label, local in STANDALONE_APPS
-	]
+	def standalone_rows_for(items):
+		return [
+			'<article class="norm h-entry">\n'
+			+ (
+				f'\t<h2 class="post-title"><a href="{target}">{html.escape(label)}</a></h2>\n'
+				if local
+				else f'\t<h2 class="post-title">{external_anchor(target, label, "ext")}</h2>\n'
+			)
+			+ '</article>'
+			for target, label, local in items
+		]
+	standalone_rows = (
+		article_rows(STANDALONE)
+		+ standalone_rows_for(STANDALONE_APPS)
+		+ ['<div class="feed-divider" role="separator"><span>games</span></div>']
+		+ standalone_rows_for(STANDALONE_GAMES)
+	)
 
 	rows_by_feed = {
 		"cache": cache_rows, "reading": reading_rows, "standalone": standalone_rows,

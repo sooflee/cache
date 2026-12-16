@@ -189,6 +189,25 @@ body#collection #wrapper article.h-entry .post-title a.pinned { color: #C2662D; 
 body#collection #wrapper article.h-entry .post-title a.pinned:hover { color: #A2521F; }
 /* Held-back reading articles: listed, but not yet a link anywhere. */
 body#collection #wrapper article.h-entry .post-title .pending { color: #b4b4b4; }
+/* Section divider inside a feed (standalone: apps above, games below). */
+body#collection .feed-divider {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin: 2.4rem 0 1rem;
+	color: #9a9a9a;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+body#collection .feed-divider::before,
+body#collection .feed-divider::after {
+	content: "";
+	height: 1px;
+	flex: 1;
+	background: rgba(140, 140, 140, .25);
+}
 /* Reading + standalone lists inherit the same Josefin Sans / 18px / 600 as the
    cache list above — no per-feed override, so all three feeds look identical. */
 .dt-published {
